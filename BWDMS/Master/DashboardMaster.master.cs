@@ -157,6 +157,11 @@ namespace BWDMS.Master
 
                 lnkDashboard.NavigateUrl =
                     "~/Dealer/Dashboard.aspx";
+
+                // The bell badge and the footer signature are
+                // live database values for dealers only; Admin
+                // and Salesman keep the markup defaults.
+                LoadDealerShell();
             }
 
 
