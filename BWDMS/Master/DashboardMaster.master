@@ -755,7 +755,15 @@
     <footer class="dashboard-footer">
 
         <span>
-            © 2026 BWDMS. All Rights Reserved.
+            &#169; <asp:Literal
+                ID="litFooterYear"
+                runat="server"
+                Text="2026">
+            </asp:Literal> BWDMS. All Rights Reserved.<asp:Literal
+                ID="litFooterDealer"
+                runat="server"
+                Text="">
+            </asp:Literal>
         </span>
 
 
