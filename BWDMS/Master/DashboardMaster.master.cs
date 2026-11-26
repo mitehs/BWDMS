@@ -115,6 +115,14 @@ namespace BWDMS.Master
             }
 
 
+            // ------------------------------------------
+            // COPYRIGHT YEAR (never written into markup)
+            // ------------------------------------------
+
+            litFooterYear.Text =
+                DateTime.Now.Year.ToString();
+
+
             // ==========================================
             // HIDE ALL ROLE MENUS FIRST
             // ==========================================
