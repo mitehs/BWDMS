@@ -193,6 +193,116 @@ namespace BWDMS.Master
 
 
         // ==============================================
+        // DEALER-ONLY SHELL DATA (read from the database)
+        // ==============================================
+        //
+        // Two figures in the shell are real numbers rather than
+        // markup defaults, and only for a logged-in dealer:
+        //
+        //   * the bell badge - how many of this dealer's orders are
+        //     still Pending, i.e. taken but not yet dispatched;
+        //   * the footer signature - which dealership this session
+        //     belongs to.
+        //
+        // Admin and Salesman never reach this method, so their
+        // header and footer render exactly as before.
+
+        private void LoadDealerShell()
+        {
+            // ==========================================
+            // DEALER-ONLY CSS SCOPE HOOK
+            // ==========================================
+            //
+            // LoadDealerShell() runs only for Role == "Dealer",
+            // so Admin and Salesman markup is untouched. The
+            // class lets Dashboard.css relax the shared
+            // .table-responsive clipping for dealer pages only
+            // (wide tables become scrollable instead of cut off).
+
+            string existingClass =
+                form1.Attributes["class"];
+
+            form1.Attributes["class"] =
+                string.IsNullOrEmpty(existingClass)
+                    ? "dealer-scope"
+                    : existingClass + " dealer-scope";
+
+            int dealerId;
+
+            if (!int.TryParse(
+                    Convert.ToString(Session["UserId"]),
+                    out dealerId))
+            {
+                return;
+            }
+
+            string query = @"
+                SELECT
+                    PendingOrders =
+                        ISNULL(
+                            (SELECT COUNT(*)
+                             FROM Orders
+                             WHERE DealerId = @DealerId
+                               AND Status = 'Pending'),
+                            0),
+                    FullName =
+                        ISNULL(
+                            (SELECT TOP (1) FullName
+                             FROM Users
+                             WHERE UserId = @DealerId),
+                            '')";
+
+            int pendingOrders = 0;
+
+            string fullName = string.Empty;
+
+            using (SqlConnection con =
+                BWDMS.Data.DatabaseHelper.GetConnection())
+            {
+                con.Open();
+
+                using (SqlCommand cmd =
+                    new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add(
+                        "@DealerId",
+                        SqlDbType.Int).Value = dealerId;
+
+                    using (SqlDataReader reader =
+                        cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            pendingOrders =
+                                Convert.ToInt32(
+                                    reader["PendingOrders"]);
+
+                            fullName =
+                                Convert.ToString(
+                                    reader["FullName"]);
+                        }
+                    }
+                }
+            }
+
+            // The badge is a fixed 16px circle, so anything
+            // three digits long is summarised instead of being
+            // allowed to overflow it.
+            litNotificationBadge.Text =
+                pendingOrders > 99
+                    ? "99+"
+                    : pendingOrders.ToString();
+
+            if (!string.IsNullOrWhiteSpace(fullName))
+            {
+                litFooterDealer.Text =
+                    " \u00b7 " +
+                    Server.HtmlEncode(fullName.Trim());
+            }
+        }
+
+
+        // ==============================================
         // HIGHLIGHT THE MENU ITEM OF THE PAGE SHOWN
         // ==============================================
 
