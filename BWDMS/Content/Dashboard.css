@@ -2358,6 +2358,7 @@ td[colspan] > table span {
 
 .dash-vs-stock {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
