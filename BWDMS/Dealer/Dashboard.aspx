@@ -106,7 +106,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -135,7 +135,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -172,7 +172,7 @@
 
     <div class="row g-3 mb-4">
 
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
 
             <div class="dashboard-card h-100">
 
