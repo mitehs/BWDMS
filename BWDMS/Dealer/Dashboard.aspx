@@ -183,7 +183,11 @@
                     </h5>
 
                     <span class="dash-period">
-                        This Week
+                        <asp:Literal
+                            ID="litPeriod"
+                            runat="server"
+                            Text="This Month">
+                        </asp:Literal>
                         <i class="bi bi-chevron-down ms-1"></i>
                     </span>
 
@@ -203,7 +207,7 @@
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
 
             <div class="dashboard-card h-100">
 
@@ -224,7 +228,7 @@
                             </span>
 
                             <span class="qty">
-                                <%# Eval("QuantityText") %> Box
+                                <%# Eval("QuantityText") %> <%# Eval("UnitText") %>
                             </span>
 
                         </div>
