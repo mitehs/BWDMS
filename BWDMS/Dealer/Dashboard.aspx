@@ -258,7 +258,7 @@
 
     <div class="row g-3">
 
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
 
             <div class="dashboard-card h-100">
 
@@ -375,7 +375,7 @@
         </div>
 
 
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
 
             <div class="dashboard-card h-100">
 
@@ -383,7 +383,7 @@
                     Recent Orders
                 </h5>
 
-                <div class="table-responsive">
+                <div class="table-responsive dash-table">
 
                     <asp:GridView
                         ID="gvRecentOrders"
