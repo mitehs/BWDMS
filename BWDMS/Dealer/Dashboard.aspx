@@ -26,7 +26,11 @@
          aria-label="breadcrumb">
 
         <a href="Dashboard.aspx">
-            Dealer
+            <asp:Literal
+                ID="litBreadcrumbDealer"
+                runat="server"
+                Text="Dealer">
+            </asp:Literal>
         </a>
 
         <span>/</span>
@@ -44,7 +48,7 @@
 
     <div class="row g-3 mb-4">
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -73,7 +77,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
