@@ -187,11 +187,8 @@ namespace BWDMS.Dealer
                                     reader["TodaySales"])
                                 .ToString("N2", Indian);
 
-                            lblTodayDispatched.Text =
-                                "&#8377;" +
-                                Convert.ToDecimal(
-                                    reader["TodayDispatched"])
-                                .ToString("N2", Indian);
+                            // No "Today's Dispatched" tile exists in the
+                            // markup, so this figure is not displayed.
 
                             lblTodayCollections.Text =
                                 "&#8377;" +

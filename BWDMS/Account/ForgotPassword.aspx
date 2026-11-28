@@ -33,6 +33,10 @@
     <link href="../Content/ForgotPassword.css"
           rel="stylesheet" />
 
+    <!-- Site-wide responsive layout -->
+    <link href="../Content/SiteResponsive.css"
+          rel="stylesheet" />
+
 </head>
 
 
