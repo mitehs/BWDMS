@@ -94,7 +94,9 @@
       <DependentUpon>Database2.mdf</DependentUpon>
     </Content>
     <Content Include="Content\AddWeeklyRoutePlan.css" />
+    <Content Include="Content\AdminResponsive.css" />
     <Content Include="Content\Dashboard.css" />
+    <Content Include="Content\SiteResponsive.css" />
     <Content Include="Content\Images\balaji-dms-logo.png" />
     <Content Include="Content\ForgotPassword.css" />
     <Content Include="Content\Login.css" />
