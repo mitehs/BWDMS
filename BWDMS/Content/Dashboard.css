@@ -2403,6 +2403,7 @@ td[colspan] > table span {
 
 
 /* ============================================================================
+
    DEALER DASHBOARD — RESPONSIVE / MOBILE
    ----------------------------------------------------------------------------
    Every rule below is scoped to a dash-* / dash-table class that only
@@ -2627,4 +2628,19 @@ td[colspan] > table span {
     -webkit-overflow-scrolling: touch;
 }
 
+
+
+.table-responsive > .table,
+.table-responsive table {
+    max-width: none;
+}
+
+
+/* Let flex children and grid columns shrink so long labels never push a page
+   wider than the viewport. */
+
+.main-content .d-flex > *,
+.main-content .row > [class*="col-"] {
+    min-width: 0;
+}
 

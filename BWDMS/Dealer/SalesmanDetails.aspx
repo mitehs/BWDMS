@@ -181,7 +181,7 @@
                 text-align: right;
             }
 
-        @@media (max-width: 900px) {
+        @media (max-width: 900px) {
             .sm-grid {
                 grid-template-columns: 1fr;
             }

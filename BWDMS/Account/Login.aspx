@@ -26,7 +26,11 @@
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
     <!-- Custom CSS -->
-    <link href="../Content/login.css"
+    <link href="../Content/Login.css"
+          rel="stylesheet" />
+
+    <!-- Site-wide responsive layout -->
+    <link href="../Content/SiteResponsive.css"
           rel="stylesheet" />
 
 </head>
