@@ -479,10 +479,39 @@ namespace BWDMS.Dealer
             // round the top of the scale up to something readable
             max = RoundUp(max);
 
+            // The chart is rendered twice: a wide rendition that fills the
+            // desktop / tablet card and a narrow rendition whose axis labels
+            // stay readable inside a phone-sized card. Dashboard.css shows
+            // only the rendition that matches the card width.
+
+            string wide = BuildChartSvg(
+                values, max, "dash-chart-wide", 760, 66, 16,
+                values.Count > 12 ? 2 : 1);
+
+            string narrow = BuildChartSvg(
+                values, max, "dash-chart-compact", 400, 58, 10,
+                values.Count > 18 ? 2 : 1);
+
+            return wide + narrow;
+        }
+
+
+        private string BuildChartSvg(List<decimal> values, decimal max,
+                                     string cssClass, int width,
+                                     int padLeft, int padRight, int everyN)
+        {
+            // --- geometry -------------------------------------------------
+            const int H = 250;
+            const int PadTop = 14;
+            const int PadBottom = 30;
+
+            int plotW = width - padLeft - padRight;
+            int plotH = H - PadTop - PadBottom;
+
             StringBuilder svg = new StringBuilder();
 
-            svg.Append("<svg viewBox=\"0 0 ")
-               .Append(W).Append(' ').Append(H)
+            svg.Append("<svg class=\"").Append(cssClass)
+               .Append("\" viewBox=\"0 0 ").Append(width).Append(' ').Append(H)
                .Append("\" role=\"img\" ")
                .Append("aria-label=\"Sales by day this month\" ")
                .Append("preserveAspectRatio=\"none\">");
@@ -495,13 +524,13 @@ namespace BWDMS.Dealer
 
                 decimal label = max - (max * i / 4m);
 
-                svg.Append("<line x1=\"").Append(PadLeft)
+                svg.Append("<line x1=\"").Append(padLeft)
                    .Append("\" y1=\"").Append(y.ToString("0.##"))
-                   .Append("\" x2=\"").Append(W - PadRight)
+                   .Append("\" x2=\"").Append(width - padRight)
                    .Append("\" y2=\"").Append(y.ToString("0.##"))
                    .Append("\" class=\"grid\" />");
 
-                svg.Append("<text x=\"").Append(PadLeft - 10)
+                svg.Append("<text x=\"").Append(padLeft - 10)
                    .Append("\" y=\"")
                    .Append((y + 4).ToString("0.##"))
                    .Append("\" class=\"axis\" text-anchor=\"end\">")
@@ -515,7 +544,7 @@ namespace BWDMS.Dealer
 
             for (int i = 0; i < values.Count; i++)
             {
-                double x = PadLeft +
+                double x = padLeft +
                            (plotW * i / (double)(values.Count - 1));
 
                 double y = PadTop + plotH -
