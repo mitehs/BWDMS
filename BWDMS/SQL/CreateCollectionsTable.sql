@@ -1,57 +1,70 @@
 /*
  * BWDMS - Collections Table Creation Script
- * Run this script against your database to add payment collection support
+ * Run this script against your database to add payment collection support.
+ *
+ * Safe to run more than once: it only creates the table, indexes and view
+ * when they are missing.
  */
 
 -- ============================================================
 -- COLLECTIONS TABLE
 -- Stores payments collected from shops by salesmen
 -- ============================================================
-CREATE TABLE Collections (
-    CollectionId        INT IDENTITY(1,1) PRIMARY KEY,
-    ShopId              INT NOT NULL,
-    SalesmanId          INT NOT NULL,
-    DealerId            INT NOT NULL,          -- denormalized for dealer reports
-    CollectionDate      DATE NOT NULL DEFAULT CAST(GETDATE() AS DATE),
-    CollectionTime      TIME NOT NULL DEFAULT CAST(GETDATE() AS TIME),
-    Amount              DECIMAL(18,2) NOT NULL,
-    PaymentMode         NVARCHAR(20) NOT NULL DEFAULT 'Cash',  -- Cash, UPI, Card, Cheque, Bank Transfer
-    ReferenceNumber     NVARCHAR(100) NULL,                     -- cheque no, UPI ref, etc.
-    Notes               NVARCHAR(500) NULL,
-    CreatedAt           DATETIME NOT NULL DEFAULT GETDATE(),
-    UpdatedAt           DATETIME NULL,
+IF OBJECT_ID('dbo.Collections', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Collections (
+        CollectionId        INT IDENTITY(1,1) PRIMARY KEY,
+        ShopId              INT NOT NULL,
+        SalesmanId          INT NOT NULL,
+        DealerId            INT NOT NULL,          -- denormalized for dealer reports
+        CollectionDate      DATE NOT NULL DEFAULT CAST(GETDATE() AS DATE),
+        CollectionTime      TIME NOT NULL DEFAULT CAST(GETDATE() AS TIME),
+        Amount              DECIMAL(18,2) NOT NULL,
+        PaymentMode         NVARCHAR(20) NOT NULL DEFAULT 'Cash',  -- Cash, UPI, Card, Cheque, Bank Transfer
+        ReferenceNumber     NVARCHAR(100) NULL,                     -- cheque no, UPI ref, etc.
+        Notes               NVARCHAR(500) NULL,
+        CreatedAt           DATETIME NOT NULL DEFAULT GETDATE(),
+        UpdatedAt           DATETIME NULL,
 
-    CONSTRAINT FK_Collections_Shop
-        FOREIGN KEY (ShopId) REFERENCES Shops(ShopId),
-    CONSTRAINT FK_Collections_Salesman
-        FOREIGN KEY (SalesmanId) REFERENCES Users(UserId),
-    CONSTRAINT FK_Collections_Dealer
-        FOREIGN KEY (DealerId) REFERENCES Users(UserId),
-    CONSTRAINT CK_Collections_Amount_Positive
-        CHECK (Amount > 0),
-    CONSTRAINT CK_Collections_PaymentMode
-        CHECK (PaymentMode IN ('Cash', 'UPI', 'Card', 'Cheque', 'Bank Transfer'))
-);
+        CONSTRAINT FK_Collections_Shop
+            FOREIGN KEY (ShopId) REFERENCES Shops(ShopId),
+        CONSTRAINT FK_Collections_Salesman
+            FOREIGN KEY (SalesmanId) REFERENCES Users(UserId),
+        CONSTRAINT FK_Collections_Dealer
+            FOREIGN KEY (DealerId) REFERENCES Users(UserId),
+        CONSTRAINT CK_Collections_Amount_Positive
+            CHECK (Amount > 0),
+        CONSTRAINT CK_Collections_PaymentMode
+            CHECK (PaymentMode IN ('Cash', 'UPI', 'Card', 'Cheque', 'Bank Transfer'))
+    );
 
--- Indexes for common query patterns
-CREATE INDEX IX_Collections_Shop_Date
-    ON Collections (ShopId, CollectionDate DESC);
+    -- Indexes for common query patterns
+    CREATE INDEX IX_Collections_Shop_Date
+        ON Collections (ShopId, CollectionDate DESC);
 
-CREATE INDEX IX_Collections_Salesman_Date
-    ON Collections (SalesmanId, CollectionDate DESC);
+    CREATE INDEX IX_Collections_Salesman_Date
+        ON Collections (SalesmanId, CollectionDate DESC);
 
-CREATE INDEX IX_Collections_Dealer_Date
-    ON Collections (DealerId, CollectionDate DESC);
+    CREATE INDEX IX_Collections_Dealer_Date
+        ON Collections (DealerId, CollectionDate DESC);
 
-CREATE INDEX IX_Collections_CollectionDate
-    ON Collections (CollectionDate DESC);
+    CREATE INDEX IX_Collections_CollectionDate
+        ON Collections (CollectionDate DESC);
+END
+GO
 
 
 -- ============================================================
 -- HELPER VIEW: Shop Outstanding Balance
 -- Calculates real-time outstanding: OpeningBalance + TotalSales - TotalCollections
+-- CREATE VIEW must be the first statement in its own batch, so the old
+-- version of this script failed right here.
 -- ============================================================
-CREATE VIEW vw_ShopOutstanding AS
+IF OBJECT_ID('dbo.vw_ShopOutstanding', 'V') IS NOT NULL
+    DROP VIEW dbo.vw_ShopOutstanding;
+GO
+
+CREATE VIEW dbo.vw_ShopOutstanding AS
 SELECT
     s.ShopId,
     s.ShopCode,
@@ -84,6 +97,7 @@ OUTER APPLY (
     WHERE c.ShopId = s.ShopId
 ) Coll
 WHERE s.IsActive = 1;
+GO
 
 
 -- ============================================================
