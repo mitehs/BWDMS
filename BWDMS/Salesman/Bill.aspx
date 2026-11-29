@@ -25,6 +25,10 @@
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
+    <!-- Site-wide responsive layout -->
+    <link href="../Content/SiteResponsive.css"
+          rel="stylesheet" />
+
     <style type="text/css">
         /* Only print rules live here; the layout itself uses the same
              Bootstrap classes as every other page. */
@@ -251,6 +255,8 @@
 
                 <div class="col-md-5 offset-md-7">
 
+                    <div class="table-responsive">
+
                     <table class="table table-sm mb-0">
 
                         <tr>
@@ -281,6 +287,8 @@
                         </tr>
 
                     </table>
+
+                    </div>
 
                 </div>
 
