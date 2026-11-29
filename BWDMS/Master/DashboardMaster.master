@@ -45,6 +45,12 @@
           rel="stylesheet" />
 
 
+    <!-- Site-wide responsive layout (Dealer / Salesman / Account) -->
+
+    <link href="<%= ResolveUrl("~/Content/SiteResponsive.css") %>"
+          rel="stylesheet" />
+
+
     <!-- Page-specific Head Content -->
 
     <asp:ContentPlaceHolder ID="HeadContent"

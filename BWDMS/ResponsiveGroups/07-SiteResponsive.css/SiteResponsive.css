@@ -1,0 +1,248 @@
+/* ============================================================================
+   BWDMS — SITE-WIDE RESPONSIVE OVERRIDES
+   ----------------------------------------------------------------------------
+   Covers Dealer, Salesman, Account and standalone pages. Loaded after the
+   theme stylesheets; the `body` prefix and mobile-only media queries keep
+   these overrides from touching desktop layout.
+   ============================================================================ */
+
+
+@media (max-width: 767.98px) {
+
+    /* --------------------------------------------------------------------
+       Custom table wrappers must scroll, not clip.
+       -------------------------------------------------------------------- */
+
+    body .ch-card,
+    body .od-table-wrap,
+    body .rd-table-card,
+    body .vs-table-wrap,
+    body .co-sum-box,
+    body .wh-card,
+    body .rt-card,
+    body .orders-card,
+    body .or-table-wrap,
+    body .bill-paper .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+    body .ch-card table,
+    body .od-table-wrap table,
+    body .rd-table-card table,
+    body .vs-table-wrap table,
+    body .co-sum-table,
+    body .wh-card table,
+    body .rt-card table,
+    body .orders-card table,
+    body .or-table-wrap table,
+    body .bill-paper .table-responsive > table {
+        min-width: 600px !important;
+    }
+
+
+    /* --------------------------------------------------------------------
+       Fixed two-column layouts stack on phones.
+       -------------------------------------------------------------------- */
+
+    body .vl-grid,
+    body .sm-grid,
+    body .sd-layout,
+    body .sd-list {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        max-width: none !important;
+    }
+
+
+    body .sm-stats,
+    body .sd-tiles,
+    body .vd-stat-grid,
+    body .rt-stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+
+    body .co-totals {
+        grid-template-columns: 1fr !important;
+    }
+
+
+    body .co-sum-left {
+        gap: 12px !important;
+    }
+
+
+    body .co-sum-right {
+        min-width: 0 !important;
+    }
+
+
+    body .sm-info span:first-child,
+    body .sd-list span:first-child {
+        min-width: 0 !important;
+        white-space: normal !important;
+    }
+
+
+    body .dc-input,
+    body .vs-dropdown {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+
+    body .vs-stats {
+        flex-wrap: wrap !important;
+    }
+
+
+    body .vs-stat {
+        flex: 1 1 120px !important;
+    }
+
+
+    /* --------------------------------------------------------------------
+       Flex headers, toolbars and action groups wrap instead of overflowing.
+       -------------------------------------------------------------------- */
+
+    body .ch-range-wrap,
+    body .ch-range,
+    body .od-title-row,
+    body .rd-heading,
+    body .rt-header,
+    body .rt-actions,
+    body .vl-head,
+    body .vl-actions,
+    body .vl-linebar,
+    body .sm-info,
+    body .sd-head,
+    body .sd-nameline,
+    body .sd-tile,
+    body .vd-header,
+    body .vd-title-wrap,
+    body .vd-vehicle-top,
+    body .vs-pager,
+    body .dc-head,
+    body .dc-actions,
+    body .page-header,
+    body .table-header,
+    body .form-actions,
+    body .password-label-row,
+    body .fp-steps,
+    body .sw-route-meta,
+    body .sw-route-stats,
+    body .sw-status-row,
+    body .row-actions,
+    body .bill-paper .d-flex.justify-content-between {
+        flex-wrap: wrap !important;
+    }
+
+
+    body .vl-actions .btn,
+    body .sd-actions .btn,
+    body .vl-linebar .btn,
+    body .dc-btn {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+
+    body .vl-total {
+        gap: 12px !important;
+        flex-wrap: wrap !important;
+    }
+
+
+    body .vl-total strong {
+        min-width: 0 !important;
+    }
+
+
+    body .row-actions {
+        gap: 12px !important;
+    }
+
+
+    body .row-action {
+        min-width: 34px;
+        min-height: 34px;
+    }
+
+
+    /* --------------------------------------------------------------------
+       Long values wrap; password / steps / chips stay inside the card.
+       -------------------------------------------------------------------- */
+
+    body .fp-email-chip,
+    body .sd-row-value,
+    body .sd-name,
+    body .ch-card td,
+    body .od-table td {
+        overflow-wrap: anywhere !important;
+    }
+
+
+    body .fp-step {
+        white-space: normal !important;
+    }
+
+
+    body .fp-step-line {
+        display: none !important;
+    }
+
+
+    /* --------------------------------------------------------------------
+       Dealer dashboard chart keeps its SVG aspect ratio.
+       -------------------------------------------------------------------- */
+
+    body .dash-chart {
+        height: 200px !important;
+    }
+
+
+    body .dash-chart svg {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+
+    /* Fixed half-width fields (e.g. discount input) use the full row. */
+
+    body .main-content .w-50.text-end {
+        width: 100% !important;
+    }
+}
+
+
+/* ------------------------------------------------------------------------
+   VERY SMALL PHONES — stack the intentional two-up tiles.
+   ---------------------------------------- */
+
+@media (max-width: 575.98px) {
+
+    body .main-content .col-6,
+    body .sw-main .col-6 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* ------------------------------------------------------------------------
+       SALESMAN TABLETS — narrower drawer leaves more room for content.
+   ---------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    body {
+        --sw-sidebar-w: 220px !important;
+    }
+
+    body .sidebar.sw-sidebar {
+        width: 220px !important;
+    }
+}
