@@ -1,6 +1,6 @@
 <%@ Page Title="Vehicle Stock"
     Language="C#"
-    MasterPageFile="~/Master/Salesmanmaster.master"
+    MasterPageFile="~/Master/SalesmanMaster.master"
     AutoEventWireup="true"
     CodeBehind="VehicleStock.aspx.cs"
     Inherits="BWDMS.Salesman.VehicleStock" %>
