@@ -87,7 +87,11 @@ namespace BWDMS.Dealer
 
         private void LoadDashboard()
         {
+            LoadBreadcrumb();
+
             LoadHeadlineTiles();
+
+            LoadPeriod();
 
             LoadSalesChart();
 
@@ -98,6 +102,165 @@ namespace BWDMS.Dealer
             LoadStockValue();
 
             LoadRecentOrders();
+        }
+
+
+        // ============================================================
+        // BREADCRUMB
+        //
+        // The crumb reads the logged-in dealer's own name straight
+        // out of Users rather than repeating the literal "Dealer".
+        // ============================================================
+
+        private void LoadBreadcrumb()
+        {
+            string query = @"
+                SELECT FullName
+                FROM Users
+                WHERE UserId = @DealerId
+                  AND Role = 'Dealer'
+                  AND IsActive = 1";
+
+            string name = null;
+
+            using (SqlConnection con =
+                DatabaseHelper.GetConnection())
+            {
+                con.Open();
+
+                using (SqlCommand cmd =
+                    new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add(
+                        "@DealerId",
+                        SqlDbType.Int).Value = DealerId;
+
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null &&
+                        result != DBNull.Value)
+                    {
+                        name = result.ToString();
+                    }
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                name = Session["FullName"] != null
+                    ? Session["FullName"].ToString()
+                    : "Dealer";
+            }
+
+            litBreadcrumbDealer.Text =
+                Server.HtmlEncode(name.Trim());
+        }
+
+
+        // ============================================================
+        // PERIOD CHIP
+        //
+        // The chip has to describe the window the chart below it
+        // actually plots: the current month up to today. When the
+        // month has no sales at all it falls back to the last date
+        // the dealer did sell on, read from Orders, so the chip is
+        // never a dead "This Week" over an empty chart.
+        // ============================================================
+
+        private void LoadPeriod()
+        {
+            DateTime first = new DateTime(
+                DateTime.Today.Year,
+                DateTime.Today.Month,
+                1);
+
+            string query = @"
+                SELECT
+                    MonthSales =
+                        ISNULL(
+                            (SELECT SUM(GrandTotal)
+                             FROM Orders
+                             WHERE DealerId = @DealerId
+                               AND OrderDate >= @First
+                               AND OrderDate <= @Today
+                               AND Status <> 'Cancelled'),
+                            0),
+                    LastSale =
+                        (SELECT MAX(OrderDate)
+                         FROM Orders
+                         WHERE DealerId = @DealerId
+                           AND Status <> 'Cancelled')";
+
+            decimal monthSales = 0;
+
+            DateTime? lastSale = null;
+
+            using (SqlConnection con =
+                DatabaseHelper.GetConnection())
+            {
+                con.Open();
+
+                using (SqlCommand cmd =
+                    new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add(
+                        "@DealerId",
+                        SqlDbType.Int).Value = DealerId;
+
+                    cmd.Parameters.Add(
+                        "@First",
+                        SqlDbType.Date).Value = first;
+
+                    cmd.Parameters.Add(
+                        "@Today",
+                        SqlDbType.Date).Value =
+                            DateTime.Today;
+
+                    using (SqlDataReader reader =
+                        cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            monthSales =
+                                Convert.ToDecimal(
+                                    reader["MonthSales"]);
+
+                            if (reader["LastSale"] !=
+                                DBNull.Value)
+                            {
+                                lastSale =
+                                    Convert.ToDateTime(
+                                        reader["LastSale"]);
+                            }
+                        }
+                    }
+                }
+            }
+
+            string text;
+
+            if (monthSales > 0)
+            {
+                // The chart plots 1st of month -> today.
+                text = first.ToString("d MMM", Indian) +
+                       " \u2013 " +
+                       DateTime.Today.ToString(
+                           "d MMM yyyy", Indian);
+            }
+
+            else if (lastSale.HasValue)
+            {
+                text = "Last sale \u00b7 " +
+                       lastSale.Value.ToString(
+                           "d MMM yyyy", Indian);
+            }
+
+            else
+            {
+                text = "No sales yet";
+            }
+
+            litPeriod.Text = Server.HtmlEncode(text);
         }
 
 
@@ -305,18 +468,6 @@ namespace BWDMS.Dealer
             }
 
 
-            // --- geometry -------------------------------------------------
-            const int W = 760;
-            const int H = 250;
-
-            const int PadLeft = 66;
-            const int PadRight = 16;
-            const int PadTop = 14;
-            const int PadBottom = 30;
-
-            int plotW = W - PadLeft - PadRight;
-            int plotH = H - PadTop - PadBottom;
-
             if (max <= 0)
             {
                 max = 1000;
@@ -325,10 +476,39 @@ namespace BWDMS.Dealer
             // round the top of the scale up to something readable
             max = RoundUp(max);
 
+            // The chart is rendered twice: a wide rendition that fills the
+            // desktop / tablet card and a narrow rendition whose axis labels
+            // stay readable inside a phone-sized card. Dashboard.css shows
+            // only the rendition that matches the card width.
+
+            string wide = BuildChartSvg(
+                values, max, "dash-chart-wide", 760, 66, 16,
+                values.Count > 12 ? 2 : 1);
+
+            string narrow = BuildChartSvg(
+                values, max, "dash-chart-compact", 400, 58, 10,
+                values.Count > 18 ? 2 : 1);
+
+            return wide + narrow;
+        }
+
+
+        private string BuildChartSvg(List<decimal> values, decimal max,
+                                     string cssClass, int width,
+                                     int padLeft, int padRight, int everyN)
+        {
+            // --- geometry -------------------------------------------------
+            const int H = 250;
+            const int PadTop = 14;
+            const int PadBottom = 30;
+
+            int plotW = width - padLeft - padRight;
+            int plotH = H - PadTop - PadBottom;
+
             StringBuilder svg = new StringBuilder();
 
-            svg.Append("<svg viewBox=\"0 0 ")
-               .Append(W).Append(' ').Append(H)
+            svg.Append("<svg class=\"").Append(cssClass)
+               .Append("\" viewBox=\"0 0 ").Append(width).Append(' ').Append(H)
                .Append("\" role=\"img\" ")
                .Append("aria-label=\"Sales by day this month\" ")
                .Append("preserveAspectRatio=\"none\">");
@@ -341,13 +521,13 @@ namespace BWDMS.Dealer
 
                 decimal label = max - (max * i / 4m);
 
-                svg.Append("<line x1=\"").Append(PadLeft)
+                svg.Append("<line x1=\"").Append(padLeft)
                    .Append("\" y1=\"").Append(y.ToString("0.##"))
-                   .Append("\" x2=\"").Append(W - PadRight)
+                   .Append("\" x2=\"").Append(width - padRight)
                    .Append("\" y2=\"").Append(y.ToString("0.##"))
                    .Append("\" class=\"grid\" />");
 
-                svg.Append("<text x=\"").Append(PadLeft - 10)
+                svg.Append("<text x=\"").Append(padLeft - 10)
                    .Append("\" y=\"")
                    .Append((y + 4).ToString("0.##"))
                    .Append("\" class=\"axis\" text-anchor=\"end\">")
@@ -361,7 +541,7 @@ namespace BWDMS.Dealer
 
             for (int i = 0; i < values.Count; i++)
             {
-                double x = PadLeft +
+                double x = padLeft +
                            (plotW * i / (double)(values.Count - 1));
 
                 double y = PadTop + plotH -

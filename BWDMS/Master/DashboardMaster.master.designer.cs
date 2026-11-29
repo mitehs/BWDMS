@@ -69,6 +69,15 @@ namespace BWDMS.Master
         protected global::System.Web.UI.WebControls.Label lblUserRole;
 
         /// <summary>
+        /// litNotificationBadge control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litNotificationBadge;
+
+        /// <summary>
         /// lnkDashboard control.
         /// </summary>
         /// <remarks>
@@ -355,6 +364,24 @@ namespace BWDMS.Master
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnLogout;
+
+        /// <summary>
+        /// litFooterYear control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litFooterYear;
+
+        /// <summary>
+        /// litFooterDealer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litFooterDealer;
 
         /// <summary>
         /// MainContent control.

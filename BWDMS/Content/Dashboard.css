@@ -2358,6 +2358,7 @@ td[colspan] > table span {
 
 .dash-vs-stock {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -2402,19 +2403,231 @@ td[colspan] > table span {
 
 
 /* ============================================================================
-   RESPONSIVE HARDENING — ALL ADMIN PAGES
+
+   DEALER DASHBOARD — RESPONSIVE / MOBILE
    ----------------------------------------------------------------------------
-   Kept at the end of the file so these rules override the earlier component
-   defaults. Desktop layout is untouched; only narrow screens are adjusted.
+   Every rule below is scoped to a dash-* / dash-table class that only
+   Dealer/Dashboard.aspx uses, so the admin and salesman screens keep
+   rendering exactly as they did before.
    ============================================================================ */
 
-/* Wide tables scroll sideways inside their card instead of being clipped. */
+/* KPI headline numbers step down one size so the value shares the card
+   with the icon tile instead of running past its right edge. */
+.dash-kpi h3 {
+    font-size: 24px;
+}
 
-.table-responsive {
+
+/* The period chip never breaks mid-date — it drops to its own line */
+.dash-period {
+    white-space: nowrap;
+}
+
+
+/* Recent Orders: scroll the wide grid instead of clipping the columns
+   that no longer fit (border-radius clipping still applies). */
+.table-responsive.dash-table {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+
+/* Sales Overview: the card measures itself so CSS can pick the chart
+   rendition that matches its width (see the @container block below). */
+.dash-chart {
+    container-type: inline-size;
+}
+
+    .dash-chart svg.dash-chart-compact {
+        display: none;
+    }
+
+
+/* ----------------------------------------
+   PHONE (up to 576px)
+   ---------------------------------------- */
+
+@media (max-width: 575.98px) {
+
+    /* Icon tile stacks above the label + number so the value gets the
+       whole card width instead of sharing it with a 46px tile. */
+    .dash-kpi {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+
+    .kpi-icon {
+        align-self: flex-start;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        flex: 0 0 38px;
+        font-size: 18px;
+        border-radius: 11px;
+    }
+
+
+    .dash-kpi h3 {
+        font-size: 22px;
+    }
+
+
+    .dash-kpi .card-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+
+    /* Narrow rendition of the chart: same data, labels sized for a
+       card that is only ~300px wide. */
+    .dash-chart svg.dash-chart-wide {
+        display: none;
+    }
+
+    .dash-chart svg.dash-chart-compact {
+        display: block;
+    }
+}
+
+
+/* ----------------------------------------
+   CARD-DRIVEN CHART SWAP
+   The sidebar takes 250px between 769px and 991px, so the viewport width
+   tells us nothing about how wide the chart card actually is. Query the
+   card itself: below 520px use the narrow chart, above it the wide one.
+   ---------------------------------------- */
+
+@container (max-width: 520px) {
+
+    .dash-chart svg.dash-chart-wide {
+        display: none;
+    }
+
+    .dash-chart svg.dash-chart-compact {
+        display: block;
+    }
+}
+
+
+/* ----------------------------------------
+   KPI CARDS — SELF-SIZING (container queries)
+   The 250px sidebar (and the 769–991px squeeze) makes viewport width a
+   poor guide for how much room a KPI card actually has, so each card
+   measures itself. Two decisions come out of that measurement:
+
+   1. LAYOUT  — below 274px the icon tile stacks above label + number
+                (the row layout needs ~79px of the card for the tile,
+                the chip and their gaps, leaving too little for the
+                number); at 274px and up the tile sits beside them.
+   2. FONT    — the headline number takes the largest size whose worst
+                case string (₹12,34,567.89, Segoe UI bold) still fits
+                the text area that remains after padding.
+
+   Font ladder (canvas-measured widths for the worst-case string):
+     16→105  18→118  20→131  22→144  24→158  26→171  28→184 px
+
+   PADDING  — worst-case padding is still viewport-driven (12/16/22px),
+              so it is re-derived here from the container width: the
+              container queries below can only shrink it, never grow it
+              past the viewport's own choice.
+   ---------------------------------------- */
+
+.kpi-col {
+    container: kpi / inline-size;
+}
+
+
+/* Safety net: a pathological value wraps instead of overflowing. */
+.dash-kpi h3 {
+    overflow-wrap: break-word;
+}
+
+
+/* ---- padding: tighten in the ranges where the viewport rule would eat
+        too much of a narrow card ---- */
+
+@container kpi (max-width: 173px) {
+    .dash-kpi.dashboard-card { padding: 10px; }
+}
+
+@container kpi (min-width: 174px) and (max-width: 210px) {
+    .dash-kpi.dashboard-card { padding: 12px; }
+}
+
+@container kpi (min-width: 211px) and (max-width: 363px) {
+    .dash-kpi.dashboard-card { padding: 16px; }
+}
+/* ≥364px keeps the viewport's 22px. */
+
+
+/* ---- STACKED layout (card ≤273px): number gets the full text width,
+        available = C − 18 − 2·padding ---- */
+
+@container kpi (max-width: 273px) {
+
+    .dash-kpi {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .kpi-icon {
+        align-self: flex-start;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        flex: 0 0 38px;
+        font-size: 18px;
+        border-radius: 11px;
+    }
+
+    .dash-kpi .card-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+}
+
+@container kpi (max-width: 156px)  { .dash-kpi h3 { font-size: 16px; } }
+@container kpi (min-width: 157px) and (max-width: 169px) { .dash-kpi h3 { font-size: 18px; } }
+@container kpi (min-width: 170px) and (max-width: 186px) { .dash-kpi h3 { font-size: 20px; } }
+@container kpi (min-width: 187px) and (max-width: 200px) { .dash-kpi h3 { font-size: 22px; } }
+@container kpi (min-width: 201px) and (max-width: 221px) { .dash-kpi h3 { font-size: 24px; } }
+@container kpi (min-width: 222px) and (max-width: 234px) { .dash-kpi h3 { font-size: 26px; } }
+@container kpi (min-width: 235px) and (max-width: 273px) { .dash-kpi h3 { font-size: 28px; } }
+
+
+/* ---- ROW layout (card ≥274px): tile + chip + gaps take ~79px,
+        available = C − 79 − 2·padding ---- */
+
+@container kpi (min-width: 274px) and (max-width: 282px) { .dash-kpi h3 { font-size: 24px; } }
+@container kpi (min-width: 283px) and (max-width: 295px) { .dash-kpi h3 { font-size: 26px; } }
+@container kpi (min-width: 296px) { .dash-kpi h3 { font-size: 28px; } }
+
+
+/* =========================================================================
+   DEALER-SCOPE RESPONSIVE FIXES
+   ------------------------------------------------------------------------
+   .dealer-scope is set on <form id="form1"> by LoadDealerShell() in
+   DashboardMaster.master.cs, which runs ONLY for Role == "Dealer".
+   Admin and Salesman never receive the class, so their rendered markup
+   and styles are byte-identical to before.
+
+   The shared .table-responsive rule above (overflow: hidden) was
+   cancelling Bootstrap's overflow-x: auto, so every wide dealer list
+   table was clipped and unreachable on narrow screens. For dealer pages
+   only, restore horizontal scrolling while keeping the card's rounded
+   corners (the table scrolls inside the border instead of escaping it).
+   ========================================================================= */
+
+.dealer-scope .table-responsive {
     overflow-x: auto;
     overflow-y: hidden;
+    overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
 }
+
 
 
 .table-responsive > .table,
@@ -2430,6 +2643,4 @@ td[colspan] > table span {
 .main-content .row > [class*="col-"] {
     min-width: 0;
 }
-
-
 

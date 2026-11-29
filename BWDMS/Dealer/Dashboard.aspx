@@ -26,7 +26,11 @@
          aria-label="breadcrumb">
 
         <a href="Dashboard.aspx">
-            Dealer
+            <asp:Literal
+                ID="litBreadcrumbDealer"
+                runat="server"
+                Text="Dealer">
+            </asp:Literal>
         </a>
 
         <span>/</span>
@@ -44,7 +48,7 @@
 
     <div class="row g-3 mb-4">
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -73,7 +77,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -102,7 +106,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -131,7 +135,7 @@
         </div>
 
 
-        <div class="col-md-3 col-6">
+        <div class="col-6 col-xxl-3 kpi-col">
 
             <div class="dashboard-card dash-kpi">
 
@@ -168,7 +172,7 @@
 
     <div class="row g-3 mb-4">
 
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
 
             <div class="dashboard-card h-100">
 
@@ -179,7 +183,11 @@
                     </h5>
 
                     <span class="dash-period">
-                        This Week
+                        <asp:Literal
+                            ID="litPeriod"
+                            runat="server"
+                            Text="This Month">
+                        </asp:Literal>
                         <i class="bi bi-chevron-down ms-1"></i>
                     </span>
 
@@ -199,7 +207,7 @@
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
 
             <div class="dashboard-card h-100">
 
@@ -220,7 +228,7 @@
                             </span>
 
                             <span class="qty">
-                                <%# Eval("QuantityText") %> Box
+                                <%# Eval("QuantityText") %> <%# Eval("UnitText") %>
                             </span>
 
                         </div>
@@ -250,7 +258,7 @@
 
     <div class="row g-3">
 
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
 
             <div class="dashboard-card h-100">
 
@@ -367,7 +375,7 @@
         </div>
 
 
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
 
             <div class="dashboard-card h-100">
 
@@ -375,7 +383,7 @@
                     Recent Orders
                 </h5>
 
-                <div class="table-responsive">
+                <div class="table-responsive dash-table">
 
                     <asp:GridView
                         ID="gvRecentOrders"
