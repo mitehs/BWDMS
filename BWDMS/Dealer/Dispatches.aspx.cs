@@ -57,6 +57,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "DispatchStatus");
+
+
                 LoadDispatches();
 
                 if (Request.QueryString["saved"] == "1")
