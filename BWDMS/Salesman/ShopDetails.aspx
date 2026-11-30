@@ -399,19 +399,6 @@
 
                 <div class="sd-row">
 
-                    <i class="bi bi-credit-card"></i>
-
-                    <div>
-                        <span class="sd-row-label">Credit Status</span>
-                    </div>
-                    <span class="sd-row-value">
-                        <asp:Literal ID="lblCreditStatus" runat="server" Text="<span class='text-success'><i class='bi bi-check-circle-fill me-1'></i>Within Credit Limit</span>" />
-                    </span>
-
-                </div>
-
-                <div class="sd-row">
-
                     <i class="bi bi-arrow-down-circle"></i>
 
                     <div>
