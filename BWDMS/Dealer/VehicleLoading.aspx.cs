@@ -95,6 +95,7 @@ namespace BWDMS.Dealer
                 LoadSchedules();
                 LoadVehicles();
                 LoadVariants();
+                BindLoadMatrix();
                 LoadUiFields();
 
                 txtStockDate.Text =
@@ -126,15 +127,37 @@ namespace BWDMS.Dealer
 
             txtStockDate.Text = ddlDate.SelectedValue;
 
-
-            ddlSalesman.Items.Clear();
-            ddlSalesman.Items.Insert(
-                0,
-                new System.Web.UI.WebControls.ListItem(
-                    "-- Select Salesman --",
-                    ""));
+            LoadSalesmen();
         }
 
+
+        private void LoadSalesmen()
+        {
+            string query = @"
+                SELECT u.UserId,
+                       Label = u.FullName
+                FROM Users u
+                WHERE u.Role = 'Salesman'
+                  AND u.IsActive = 1
+                  AND u.DealerId = @DealerId
+                ORDER BY u.FullName";
+
+            DataTable dt = new DataTable();
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@DealerId", DealerId);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                { da.Fill(dt); }
+            }
+
+            ddlSalesman.Items.Clear();
+            ddlSalesman.DataSource = dt;
+            ddlSalesman.DataTextField = "Label";
+            ddlSalesman.DataValueField = "UserId";
+            ddlSalesman.DataBind();
+            ddlSalesman.Items.Insert(0, new ListItem("-- Select Salesman --", ""));
+        }
 
         // ============================================================
         // DROPDOWNS
@@ -397,7 +420,6 @@ namespace BWDMS.Dealer
                 WHERE r.DealerId = @DealerId
                   AND rs.IsActive = 1
                   AND r.IsActive = 1
-                  AND rs.VehicleId IS NOT NULL
                 ORDER BY r.RouteName, rs.DayOfWeek";
 
             using (SqlConnection con =
@@ -473,10 +495,32 @@ namespace BWDMS.Dealer
                 }
             }
 
+            if (scheduleId > 0)
+            {
+                int sid = SalesmanForSchedule(scheduleId);
+                if (sid > 0 && ddlSalesman.Items.FindByValue(sid.ToString()) != null)
+                    ddlSalesman.SelectedValue = sid.ToString();
+            }
+
             LoadTodaySummary();
             LoadHistory();
         }
 
+
+        private int SalesmanForSchedule(int scheduleId)
+        {
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(
+                    "SELECT ISNULL(SalesmanId, 0) FROM RouteSchedules WHERE RouteScheduleId = @Id", con))
+                {
+                    cmd.Parameters.AddWithValue("@Id", scheduleId);
+                    object v = cmd.ExecuteScalar();
+                    return v == null || v == DBNull.Value ? 0 : Convert.ToInt32(v);
+                }
+            }
+        }
 
         private int VehicleForSchedule(int scheduleId)
         {
@@ -574,6 +618,103 @@ namespace BWDMS.Dealer
             }
         }
 
+
+        private void BindLoadMatrix()
+        {
+            string query = @"
+                SELECT v.ProductVariantId,
+                       VariantLabel = p.ProductName + ' - ' + v.VariantName
+                FROM ProductVariants v
+                INNER JOIN Products p ON p.ProductId = v.ProductId
+                WHERE v.IsActive = 1 AND p.IsActive = 1
+                ORDER BY p.ProductName, v.VariantName";
+            DataTable dt = new DataTable();
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd)) { da.Fill(dt); }
+            rptLoadMatrix.DataSource = dt;
+            rptLoadMatrix.DataBind();
+        }
+
+
+        protected void btnAddAllRows_Click(object sender, EventArgs e)
+        {
+            foreach (RepeaterItem item in rptLoadMatrix.Items)
+            {
+                AddMatrixRow(item);
+            }
+            BindLines();
+        }
+
+
+        protected void rptLoadMatrix_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "AddRow") return;
+            AddMatrixRow(e.Item);
+            BindLines();
+        }
+
+
+        private void AddMatrixRow(RepeaterItem item)
+        {
+            int variantId;
+            HiddenField hdn = (HiddenField)item.FindControl("hdnVariantId");
+            if (hdn == null || !int.TryParse(hdn.Value, out variantId) || variantId <= 0) return;
+
+            string[] cells = { "txtPkt", "txtPatti", "txtBox" };
+            string[] codes = { "PKT", "PTI", "BOX" };
+            for (int k = 0; k < cells.Length; k++)
+            {
+                TextBox box = (TextBox)item.FindControl(cells[k]);
+                int qty;
+                if (box == null || !int.TryParse(box.Text.Trim(), out qty) || qty <= 0) continue;
+                int packets = qty * PacketsPer(variantId, codes[k]);
+                if (packets <= 0) continue;
+
+                DataTable dt = Lines;
+                DataRow existing = null;
+                foreach (DataRow row in dt.Rows)
+                {
+                    if (Convert.ToInt32(row["ProductVariantId"]) == variantId) { existing = row; break; }
+                }
+                if (existing != null)
+                    existing["Quantity"] = Convert.ToInt32(existing["Quantity"]) + packets;
+                else
+                {
+                    DataRow row = dt.NewRow();
+                    row["Index"] = dt.Rows.Count;
+                    row["ProductVariantId"] = variantId;
+                    row["VariantLabel"] = VariantLabel(variantId);
+                    row["UnitLabel"] = "Box";
+                    row["Quantity"] = packets;
+                    dt.Rows.Add(row);
+                }
+                Lines = dt;
+            }
+        }
+
+        private int PacketsPer(int variantId, string unitCode)
+        {
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(@"
+                    SELECT ISNULL(po.PacketsPerUnit, 0)
+                    FROM ProductUnitOptions po
+                    INNER JOIN SellingUnits u ON u.UnitId = po.UnitId
+                    WHERE po.ProductVariantId = @Id AND u.UnitCode = @Code AND po.IsActive = 1", con))
+                {
+                    cmd.Parameters.AddWithValue("@Id", variantId);
+                    cmd.Parameters.AddWithValue("@Code", unitCode);
+                    object v = cmd.ExecuteScalar();
+                    if (v != null && v != DBNull.Value && Convert.ToInt32(v) > 0) return Convert.ToInt32(v);
+                    if (unitCode == "PKT") return 1;
+                    if (unitCode == "PTI") return 20;
+                    if (unitCode == "BOX") return 200;
+                    return 0;
+                }
+            }
+        }
 
         private void LoadVariants()
         {
@@ -1229,6 +1370,13 @@ namespace BWDMS.Dealer
 
             Lines = NewLineTable();
             BindLines();
+
+            if (scheduleId > 0)
+            {
+                int sid = SalesmanForSchedule(scheduleId);
+                if (sid > 0 && ddlSalesman.Items.FindByValue(sid.ToString()) != null)
+                    ddlSalesman.SelectedValue = sid.ToString();
+            }
 
             LoadTodaySummary();
             LoadHistory();
