@@ -56,6 +56,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStockFilter, "StockFilter");
+
+
                 LoadInventory();
 
                 if (Request.QueryString["saved"] == "1")
@@ -93,6 +98,12 @@ namespace BWDMS.Dealer
                                  + ISNULL(' ' + v.WeightUnit, '')
                         END,
                     QuantityPackets = ISNULL(i.QuantityPackets, 0),
+                    DealerPriceText =
+                        ISNULL(CONVERT(NVARCHAR(20), pr.DealerPurchasePrice), '-'),
+                    ShopPriceText =
+                        ISNULL(CONVERT(NVARCHAR(20), pr.ShopSellingPrice), '-'),
+                    PrintedPriceText =
+                        ISNULL(CONVERT(NVARCHAR(20), pr.PrintedPrice), '-'),
                     ReorderLevel = ISNULL(i.ReorderLevel, 0),
                     UpdatedAtText =
                         CASE
@@ -107,6 +118,18 @@ namespace BWDMS.Dealer
                 LEFT JOIN Inventory i
                     ON i.ProductVariantId = v.ProductVariantId
                    AND i.DealerId = @DealerId
+                OUTER APPLY (
+                    SELECT TOP 1 pp.PrintedPrice,
+                                 pp.DealerPurchasePrice,
+                                 pp.ShopSellingPrice
+                    FROM ProductUnitOptions uo
+                    INNER JOIN ProductPrices pp
+                        ON pp.ProductOptionId = uo.ProductOptionId
+                       AND pp.IsActive = 1
+                    WHERE uo.ProductVariantId = v.ProductVariantId
+                      AND uo.IsActive = 1
+                    ORDER BY pp.EffectiveFrom DESC, pp.PriceId DESC
+                ) pr
                 WHERE v.IsActive = 1
                   AND p.IsActive = 1
                   AND
@@ -146,6 +169,13 @@ namespace BWDMS.Dealer
             {
                 dt.Columns.Add("StatusText", typeof(string));
                 dt.Columns.Add("StatusCss", typeof(string));
+            }
+
+            if (!dt.Columns.Contains("DealerPriceText"))
+            {
+                dt.Columns.Add("DealerPriceText", typeof(string));
+                dt.Columns.Add("ShopPriceText", typeof(string));
+                dt.Columns.Add("PrintedPriceText", typeof(string));
             }
 
 
