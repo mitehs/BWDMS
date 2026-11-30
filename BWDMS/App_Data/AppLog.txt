@@ -1111,70 +1111,47 @@ Stack: System.Web.HttpException (0x80004005): The file '/Master/SalesmandMaster.
    at System.Web.UI.TemplateParser.ProcessMainDirective(IDictionary mainDirective)
 ===
 
-=== 2026-10-19T09:58:27.718Z
-URL: /Salesman/Orders.aspx
+=== 2026-11-17T09:04:24.126Z
+URL: /Account/Login.aspx
 User: anonymous
-Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
+Type: System.Data.SqlClient.SqlException
+Message: An attempt to attach an auto-named database for file C:\ASP.NET\BWDMS\BWDMS\App_Data\Database1.mdf failed. A database with the same name exists, or specified file cannot be opened, or it is located on UNC share.
+Stack: System.Data.SqlClient.SqlException (0x80131904): An attempt to attach an auto-named database for file C:\ASP.NET\BWDMS\BWDMS\App_Data\Database1.mdf failed. A database with the same name exists, or specified file cannot be opened, or it is located on UNC share.
+   at System.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, DbConnectionPool pool, String accessToken, Boolean applyTransientFaultHandling, SqlAuthenticationProviderManager sqlAuthProviderManager)
+   at System.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at System.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at System.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at System.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at System.Data.SqlClient.SqlConnection.TryOpenInner(TaskCompletionSource`1 retry)
+   at System.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry)
+   at System.Data.SqlClient.SqlConnection.Open()
+   at BWDMS.Account.Login.btnLogin_Click(Object sender, EventArgs e) in C:\ASP.NET\BWDMS\BWDMS\Account\Login.aspx.cs:line 49
+   at System.Web.UI.WebControls.Button.OnClick(EventArgs e)
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+ClientConnectionId:417b0ecb-f490-4775-b5b5-29b718ff0791
+Error Number:15350,State:1,Class:14
 ===
 
-=== 2026-10-19T10:00:35.087Z
-URL: /Salesman/Orders.aspx
+=== 2026-11-17T14:13:49.899Z
+URL: /Admin/Salesmen.aspx
 User: anonymous
 Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
-===
-
-=== 2026-10-19T10:00:54.370Z
-URL: /Salesman/Orders.aspx
-User: anonymous
-Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
-===
-
-=== 2026-10-19T10:01:27.456Z
-URL: /Salesman/Orders.aspx
-User: anonymous
-Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
-===
-
-=== 2026-10-19T10:06:41.973Z
-URL: /Salesman/Orders.aspx
-User: anonymous
-Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
-===
-
-=== 2026-10-19T10:07:55.166Z
-URL: /Salesman/Orders.aspx
-User: anonymous
-Type: System.Web.HttpException
-Message: The ID 'lblTotalAmount' is already used by another control.
-Stack: System.Web.HttpException (0x80004005): The ID 'lblTotalAmount' is already used by another control.
-   at System.Web.UI.TemplateParser.ProcessError(String message)
-   at System.Web.UI.TemplateParser.ProcessBeginTag(Match match, String inputText)
-   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
+Message: The file '/Admin/Salesmen.aspx' does not exist.
+Stack: System.Web.HttpException (0x80004005): The file '/Admin/Salesmen.aspx' does not exist.
+   at System.Web.UI.Util.CheckVirtualFileExists(VirtualPath virtualPath)
+   at System.Web.Compilation.BuildManager.GetVPathBuildResultInternal(VirtualPath virtualPath, Boolean noBuild, Boolean allowCrossApp, Boolean allowBuildInPrecompile, Boolean throwIfNotFound, Boolean ensureIsUpToDate)
+   at System.Web.Compilation.BuildManager.GetVPathBuildResultWithNoAssert(HttpContext context, VirtualPath virtualPath, Boolean noBuild, Boolean allowCrossApp, Boolean allowBuildInPrecompile, Boolean throwIfNotFound, Boolean ensureIsUpToDate)
+   at System.Web.Compilation.BuildManager.GetVirtualPathObjectFactory(VirtualPath virtualPath, HttpContext context, Boolean allowCrossApp, Boolean throwIfNotFound)
+   at System.Web.Compilation.BuildManager.CreateInstanceFromVirtualPath(VirtualPath virtualPath, Type requiredBaseType, HttpContext context, Boolean allowCrossApp)
+   at System.Web.UI.PageHandlerFactory.GetHandlerHelper(HttpContext context, String requestType, VirtualPath virtualPath, String physicalPath)
+   at System.Web.HttpApplication.MaterializeHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
 ===
 
 === 2026-11-26T16:38:27.190Z
@@ -1276,5 +1253,56 @@ Stack: System.NullReferenceException: Object reference not set to an instance of
    at System.Web.UI.Control.OnLoad(EventArgs e)
    at System.Web.UI.Control.LoadRecursive()
    at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+===
+
+=== 2026-11-29T10:24:13.257Z
+URL: /Salesman/CreateOrder.aspx?id=5
+User: anonymous
+Type: System.Web.HttpException
+Message: The server tag is not well formed.
+Stack: System.Web.HttpException (0x80004005): The server tag is not well formed.
+   at System.Web.UI.TemplateParser.ProcessError(String message)
+   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
+   at System.Web.UI.TemplateParser.ParseString(String text, VirtualPath virtualPath, Encoding fileEncoding)
+===
+
+=== 2026-11-29T10:24:16.024Z
+URL: /Salesman/CreateOrder.aspx?id=5
+User: anonymous
+Type: System.Web.HttpException
+Message: The server tag is not well formed.
+Stack: System.Web.HttpException (0x80004005): The server tag is not well formed.
+   at System.Web.UI.TemplateParser.ProcessError(String message)
+   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
+   at System.Web.UI.TemplateParser.ParseString(String text, VirtualPath virtualPath, Encoding fileEncoding)
+===
+
+=== 2026-11-29T10:24:54.389Z
+URL: /Salesman/CreateOrder.aspx?id=5
+User: anonymous
+Type: System.Web.HttpException
+Message: The server tag is not well formed.
+Stack: System.Web.HttpException (0x80004005): The server tag is not well formed.
+   at System.Web.UI.TemplateParser.ProcessError(String message)
+   at System.Web.UI.TemplateParser.ParseStringInternal(String text, Encoding fileEncoding)
+   at System.Web.UI.TemplateParser.ParseString(String text, VirtualPath virtualPath, Encoding fileEncoding)
+===
+
+=== 2026-11-29T23:10:13.405Z
+URL: /Salesman/CreateOrder.aspx?id=1
+User: anonymous
+Type: System.Web.HttpParseException
+Message: The base class includes the field 'ddlShop', but its type (System.Web.UI.WebControls.DropDownList) is not compatible with the type of control (System.Web.UI.WebControls.RadioButtonList).
+Stack: System.Web.HttpParseException (0x80004005): The base class includes the field 'ddlShop', but its type (System.Web.UI.WebControls.DropDownList) is not compatible with the type of control (System.Web.UI.WebControls.RadioButtonList).
+   at System.Web.Compilation.BaseTemplateCodeDomTreeGenerator.BuildFieldDeclaration(ControlBuilder builder)
+   at System.Web.Compilation.BaseTemplateCodeDomTreeGenerator.BuildSourceDataTreeFromBuilder(ControlBuilder builder, Boolean fInTemplate, Boolean topLevelControlInTemplate, PropertyEntry pse)
+   at System.Web.Compilation.BaseTemplateCodeDomTreeGenerator.BuildSourceDataTreeFromBuilder(ControlBuilder builder, Boolean fInTemplate, Boolean topLevelControlInTemplate, PropertyEntry pse)
+   at System.Web.Compilation.BaseTemplateCodeDomTreeGenerator.BuildSourceDataTreeFromBuilder(ControlBuilder builder, Boolean fInTemplate, Boolean topLevelControlInTemplate, PropertyEntry pse)
+   at System.Web.Compilation.TemplateControlCodeDomTreeGenerator.BuildMiscClassMembers()
+   at System.Web.Compilation.PageCodeDomTreeGenerator.BuildMiscClassMembers()
+   at System.Web.Compilation.BaseCodeDomTreeGenerator.BuildSourceDataTree()
+   at System.Web.Compilation.BaseCodeDomTreeGenerator.GetCodeDomTree(CodeDomProvider codeDomProvider, StringResourceBuilder stringResourceBuilder, VirtualPath virtualPath)
+   at System.Web.Compilation.BaseTemplateBuildProvider.GenerateCode(AssemblyBuilder assemblyBuilder)
+   at System.Web.Compilation.AssemblyBuilder.AddBuildProvider(BuildProvider buildProvider)
 ===
 
