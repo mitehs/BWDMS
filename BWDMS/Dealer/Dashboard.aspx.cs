@@ -567,11 +567,9 @@ namespace BWDMS.Dealer
 
 
             // --- points --------------------------------------------------
-            int everyN = values.Count > 12 ? 2 : 1;
-
             for (int i = 0; i < values.Count; i++)
             {
-                double x = PadLeft +
+                double x = padLeft +
                            (plotW * i / (double)(values.Count - 1));
 
                 double y = PadTop + plotH -
@@ -659,7 +657,20 @@ namespace BWDMS.Dealer
                 SELECT TOP (5)
                     p.ProductName,
                     Packets = ISNULL(
-                                  SUM(od.QuantityPackets), 0)
+                                  SUM(od.QuantityPackets), 0),
+                    -- The quantity column is packets, so the unit
+                    -- label is read from SellingUnits instead of
+                    -- being written into the markup as Box.
+                    UnitName = ISNULL(
+                                   (
+                                       SELECT TOP (1)
+                                           su.UnitName
+                                       FROM SellingUnits su
+                                       WHERE su.UnitCode = 'PKT'
+                                         AND su.IsActive = 1
+                                       ORDER BY su.UnitId
+                                   ),
+                                   'Packet')
                 FROM OrderDetails od
                 INNER JOIN Orders o
                     ON o.OrderId = od.OrderId
@@ -713,11 +724,25 @@ namespace BWDMS.Dealer
                     typeof(string));
             }
 
+            if (!table.Columns.Contains("UnitText"))
+            {
+                table.Columns.Add(
+                    "UnitText",
+                    typeof(string));
+            }
+
             foreach (DataRow row in table.Rows)
             {
+                int quantity =
+                    Convert.ToInt32(row["Packets"]);
+
                 row["QuantityText"] =
-                    Convert.ToInt32(row["Packets"])
-                        .ToString("N0");
+                    quantity.ToString("N0");
+
+                row["UnitText"] =
+                    Pluralize(
+                        row["UnitName"].ToString(),
+                        quantity);
             }
 
             bool empty = table.Rows.Count == 0;
@@ -729,6 +754,49 @@ namespace BWDMS.Dealer
             rptTopProducts.DataSource = table;
 
             rptTopProducts.DataBind();
+        }
+
+
+        // ------------------------------------------------------------
+        // UNIT LABEL
+        //
+        // The unit name comes from SellingUnits; only the plural is
+        // decided here so "1 Packet" reads correctly next to
+        // "277 Packets" and "Box" still becomes "Boxes".
+        // ------------------------------------------------------------
+
+        private static string Pluralize(
+            string unit,
+            int quantity)
+        {
+            if (string.IsNullOrWhiteSpace(unit))
+            {
+                unit = "Packet";
+            }
+
+            unit = unit.Trim();
+
+            if (quantity == 1 ||
+                unit.EndsWith(
+                    "s",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return unit;
+            }
+
+            if (unit.EndsWith("x",
+                    StringComparison.OrdinalIgnoreCase) ||
+                unit.EndsWith("z",
+                    StringComparison.OrdinalIgnoreCase) ||
+                unit.EndsWith("ch",
+                    StringComparison.OrdinalIgnoreCase) ||
+                unit.EndsWith("sh",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return unit + "es";
+            }
+
+            return unit + "s";
         }
 
 
