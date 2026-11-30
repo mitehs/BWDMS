@@ -83,6 +83,8 @@ namespace BWDMS.Salesman
             string query = @"
                 SELECT TOP 1
                     r.RouteName,
+                    ISNULL(r.RouteType, N'') AS RouteType,
+                    rs.DayOfWeek,
                     ISNULL(v.VehicleNumber, '-') AS VehicleNumber,
                     VillageCount =
                         ISNULL(
