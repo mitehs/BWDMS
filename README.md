@@ -71,10 +71,11 @@ powershell -ExecutionPolicy Bypass -File Database\Deploy-Database.ps1 -WhatIf
 | File | Purpose |
 |---|---|
 | `00_CreateDatabase.sql` | Database creation / attachment check. Documents both deployment shapes and verifies which one is live. |
-| `01_Schema.sql` | All 30 tables, missing-column backfills, foreign keys, check constraints, indexes, demo seed and reporting views. |
+| `01_Schema.sql` | All 32 tables, missing-column backfills, foreign keys, check constraints, indexes, reference seed (`SellingUnits`, `ProductCategories`) and reporting views. |
 | `02_ReceiptsAndOrderSource.sql` | Company stock receipts (`CompanyStockReceipts`, `CompanyStockReceiptDetails`) and `Orders.OrderSource`. |
 | `03_RouteFlow.sql` | The route-day model: `VehicleStock.RouteScheduleId`, one-vehicle-per-route-per-weekday, village/route uniqueness, route-scoped reconciliation. |
 | `04_RouteDayAndPricing.sql` | Route-day closure (`RouteSchedules.IsClosed/ClosedAt/ClosedBy/StockDate`), offline-sync idempotency (`UNIQUE` on `Orders.ClientOrderId`), and real price history (`UNIQUE` on `(ProductOptionId, EffectiveFrom)`). |
+| `05_SeedDemo.sql` | Demo accounts, catalogue, shops, routes, inventory and two weeks of order history. Runs only when every table it writes to is empty, so one `Deploy-Database.ps1` run on a new database gives a complete, usable database and a re-run is a no-op. |
 
 **Every script is idempotent** — each is guarded with `IF OBJECT_ID(...) IS
 NULL` / `IF COL_LENGTH(...) IS NULL`, so it only creates what is missing and can
@@ -123,7 +124,7 @@ hard-coded password baked into the application.
 * **`Account\CreateAdmin.aspx`** — creates the first administrator when no user
   exists. It refuses to run once a user is present, so it cannot be used to
   escalate privileges later.
-* The demo seed in `01_Schema.sql` (SECTION 10) creates the sample accounts
+* The demo seed in `05_SeedDemo.sql` creates the sample accounts
   below **for demonstration only**.
 
 | Email | Password | Role | UserId |
@@ -194,8 +195,8 @@ BWDMS/
   Data/                  DatabaseHelper, PasswordHelper, AppAuth, CsvExport
   Content/               Dashboard.css, Login.css + per-module CSS
   Scripts/               Dashboard.js, Login.js, OfflineSync.js + per-module JS
-Database/                00_CreateDatabase.sql, 01_Schema.sql,
-                         02_ReceiptsAndOrderSource.sql, Deploy-Database.ps1
+Database/                00_CreateDatabase.sql .. 05_SeedDemo.sql
+                         Deploy-Database.ps1
 ```
 
 **60 `.aspx` pages**, 130 C# files.
