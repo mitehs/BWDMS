@@ -46,6 +46,11 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlFilter, "CollectionFilter");
+
+
                 LoadVillages();
                 LoadShops();
             }
