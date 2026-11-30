@@ -78,6 +78,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 LoadVillages();
                 LoadRoutes();
 
@@ -167,6 +172,7 @@ namespace BWDMS.Dealer
                 SELECT VillageId, VillageName
                 FROM Villages
                 WHERE IsActive = 1
+                  AND DealerId = @DealerId
                 ORDER BY VillageName";
 
             using (SqlConnection con =
@@ -175,6 +181,7 @@ namespace BWDMS.Dealer
                 using (SqlCommand cmd =
                     new SqlCommand(query, con))
                 {
+                    cmd.Parameters.AddWithValue("@DealerId", DealerId);
                     using (SqlDataAdapter da =
                         new SqlDataAdapter(cmd))
                     {
@@ -342,8 +349,6 @@ namespace BWDMS.Dealer
                     VillageId,
                     RouteId,
                     RouteScheduleId,
-                    OpeningBalance,
-                    CreditLimit,
                     IsActive
                 FROM Shops
                 WHERE ShopId = @ShopId
@@ -397,26 +402,6 @@ namespace BWDMS.Dealer
                             reader["VillageId"] == DBNull.Value
                                 ? ""
                                 : reader["VillageId"].ToString());
-
-                        txtOpeningBalance.Text =
-                            reader["OpeningBalance"] == DBNull.Value
-                                ? ""
-                                : Convert.ToDecimal(
-                                    reader["OpeningBalance"],
-                                    CultureInfo.InvariantCulture)
-                                  .ToString(
-                                      "0.##",
-                                      CultureInfo.InvariantCulture);
-
-                        txtCreditLimit.Text =
-                            reader["CreditLimit"] == DBNull.Value
-                                ? ""
-                                : Convert.ToDecimal(
-                                    reader["CreditLimit"],
-                                    CultureInfo.InvariantCulture)
-                                  .ToString(
-                                      "0.##",
-                                      CultureInfo.InvariantCulture);
 
                         ddlStatus.SelectedValue =
                             Convert.ToBoolean(reader["IsActive"])
@@ -490,23 +475,6 @@ namespace BWDMS.Dealer
             {
                 scheduleId = 0;
             }
-
-            decimal? openingBalance = ParseMoney(
-                txtOpeningBalance.Text);
-
-            if (txtOpeningBalance.Text.Trim().Length > 0 &&
-                openingBalance.HasValue &&
-                openingBalance.Value < 0)
-            {
-                ShowMessage(
-                    "Opening balance cannot be negative.",
-                    false);
-
-                return;
-            }
-
-            decimal? creditLimit = ParseMoney(
-                txtCreditLimit.Text);
 
             bool isActive = ddlStatus.SelectedValue == "1";
 
@@ -600,8 +568,6 @@ namespace BWDMS.Dealer
                                     villageId,
                                     routeId,
                                     scheduleId,
-                                    openingBalance,
-                                    creditLimit,
                                     isActive);
                             }
                             else
@@ -618,8 +584,6 @@ namespace BWDMS.Dealer
                                     villageId,
                                     routeId,
                                     scheduleId,
-                                    openingBalance,
-                                    creditLimit,
                                     isActive);
                             }
 
@@ -679,8 +643,6 @@ namespace BWDMS.Dealer
             int villageId,
             int routeId,
             int scheduleId,
-            decimal? openingBalance,
-            decimal? creditLimit,
             bool isActive)
         {
             string query = @"
@@ -696,8 +658,6 @@ namespace BWDMS.Dealer
                     VillageId,
                     RouteId,
                     RouteScheduleId,
-                    OpeningBalance,
-                    CreditLimit,
                     IsActive,
                     CreatedBy,
                     CreatedAt
@@ -714,8 +674,6 @@ namespace BWDMS.Dealer
                     @VillageId,
                     @RouteId,
                     @RouteScheduleId,
-                    @OpeningBalance,
-                    @CreditLimit,
                     @IsActive,
                     @CreatedBy,
                     GETDATE()
@@ -735,8 +693,6 @@ namespace BWDMS.Dealer
                     villageId,
                     routeId,
                     scheduleId,
-                    openingBalance,
-                    creditLimit,
                     isActive);
 
                 cmd.Parameters.Add(
@@ -764,8 +720,6 @@ namespace BWDMS.Dealer
             int villageId,
             int routeId,
             int scheduleId,
-            decimal? openingBalance,
-            decimal? creditLimit,
             bool isActive)
         {
             string query = @"
@@ -779,8 +733,6 @@ namespace BWDMS.Dealer
                     VillageId = @VillageId,
                     RouteId = @RouteId,
                     RouteScheduleId = @RouteScheduleId,
-                    OpeningBalance = @OpeningBalance,
-                    CreditLimit = @CreditLimit,
                     IsActive = @IsActive,
                     UpdatedBy = @UpdatedBy,
                     UpdatedAt = GETDATE()
@@ -801,8 +753,6 @@ namespace BWDMS.Dealer
                     villageId,
                     routeId,
                     scheduleId,
-                    openingBalance,
-                    creditLimit,
                     isActive);
 
                 cmd.Parameters.Add(
@@ -839,8 +789,6 @@ namespace BWDMS.Dealer
             int villageId,
             int routeId,
             int scheduleId,
-            decimal? openingBalance,
-            decimal? creditLimit,
             bool isActive)
         {
             cmd.Parameters.Add(
@@ -902,20 +850,6 @@ namespace BWDMS.Dealer
                 "@RouteScheduleId",
                 SqlDbType.Int).Value =
                 scheduleId > 0 ? (object)scheduleId : DBNull.Value;
-
-            cmd.Parameters.Add(
-                "@OpeningBalance",
-                SqlDbType.Decimal).Value =
-                openingBalance.HasValue
-                    ? (object)openingBalance.Value
-                    : DBNull.Value;
-
-            cmd.Parameters.Add(
-                "@CreditLimit",
-                SqlDbType.Decimal).Value =
-                creditLimit.HasValue
-                    ? (object)creditLimit.Value
-                    : DBNull.Value;
 
             cmd.Parameters.Add(
                 "@IsActive",
