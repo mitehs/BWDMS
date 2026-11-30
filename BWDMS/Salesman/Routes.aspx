@@ -421,6 +421,14 @@
 
             </div>
 
+            <asp:Button
+                ID="btnSummaryClose"
+                runat="server"
+                Text="Summary &amp; Close Route"
+                CssClass="btn btn-danger"
+                OnClick="btnSummaryClose_Click"
+                OnClientClick="return confirm('Close this route for today? No more bills can be made after this.');" />
+
         </div>
 
     </div>
