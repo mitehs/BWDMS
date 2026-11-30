@@ -244,10 +244,6 @@
                             <span class='<%# Convert.ToDecimal(Eval("OutstandingBalance")) > 0 ? "text-danger fw-bold" : "text-success" %>'>
                                 ₹<%#: Convert.ToDecimal(Eval("OutstandingBalance")).ToString("N2") %>
                             </span>
-                            <br />
-                            <small class="text-muted">
-                                Limit: ₹<%#: Convert.ToDecimal(Eval("CreditLimit")).ToString("N2") %>
-                            </small>
                         </ItemTemplate>
                     </asp:TemplateField>
 
