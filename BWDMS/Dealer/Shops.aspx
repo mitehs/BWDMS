@@ -105,16 +105,7 @@
                     AutoPostBack="true"
                     OnSelectedIndexChanged="FilterChanged">
 
-                    <asp:ListItem Text="All Statuses" Value="" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Active" Value="1">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Inactive" Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 
