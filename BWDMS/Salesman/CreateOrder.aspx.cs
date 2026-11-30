@@ -1572,12 +1572,29 @@ packetsPerUnit = Convert.ToInt32(
             string orderNumber,
             DataTable lines)
         {
-            // The route owns the vehicle; a schedule without one cannot
-            // carry stock, so there is nothing to issue from.
+            // Prefer the vehicle on the schedule; if the dealer loaded stock
+            // under a different vehicle, use the one that actually holds
+            // today's stock for this schedule.
             string vehicleQuery = @"
-                SELECT ISNULL(VehicleId, 0)
-                FROM RouteSchedules
-                WHERE RouteScheduleId = @RouteScheduleId";
+                SELECT ISNULL(
+                    (
+                        SELECT TOP 1 VehicleId
+                        FROM RouteSchedules
+                        WHERE RouteScheduleId = @RouteScheduleId
+                          AND ISNULL(VehicleId, 0) > 0
+                    ),
+                    ISNULL(
+                        (
+                            SELECT TOP 1 VehicleId
+                            FROM VehicleStock
+                            WHERE DealerId = @DealerId
+                              AND RouteScheduleId = @RouteScheduleId
+                              AND StockDate = @StockDate
+                              AND ISNULL(VehicleId, 0) > 0
+                        ),
+                        0
+                    )
+                )";
 
             int vehicleId = 0;
 
