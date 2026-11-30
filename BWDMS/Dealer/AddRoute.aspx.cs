@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -57,6 +57,14 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+                LookupHelper.Bind(cblDays, "Weekday");
+
+                LookupHelper.Bind(ddlRouteType, "RouteType");
+
+
                 // ----------------------------------------------------
                 // DROPDOWNS MUST BE POPULATED BEFORE LoadRoute()
                 // SO SAVED VALUES CAN BE SELECTED
