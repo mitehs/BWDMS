@@ -206,6 +206,7 @@
                 AllowPaging="true"
                 OnPageIndexChanging="gvShops_PageIndexChanging"
                 OnRowCommand="gvShops_RowCommand"
+                OnRowDataBound="gvShops_RowDataBound"
                 PageSize="25"
                 PagerSettings-Mode="NumericFirstLast"
                 PagerSettings-PageButtonCount="10"
