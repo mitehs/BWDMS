@@ -928,6 +928,33 @@ packetsPerUnit = Convert.ToInt32(
         // again here - it was reduced once, at load time.
         // ============================================================
 
+        private string RenderPaymentMethods()
+        {
+            System.Text.StringBuilder html =
+                new System.Text.StringBuilder();
+
+            bool first = true;
+
+            foreach (BWDMS.Data.LookupHelper.LookupItem item in
+                BWDMS.Data.LookupHelper.Items("PaymentMode"))
+            {
+                html.Append("<label class=\"co-pay-opt\">");
+                html.Append("<input type=\"radio\" name=\"coPaymentMethod\" value=\"");
+                html.Append(Server.HtmlEncode(item.Code));
+                html.Append("\"");
+                if (first)
+                {
+                    html.Append(" checked=\"checked\"");
+                }
+                html.Append(" />");
+                html.Append(Server.HtmlEncode(item.Label));
+                html.Append("</label>");
+                first = false;
+            }
+
+            return html.ToString();
+        }
+
         protected void btnSave_Click(object sender, EventArgs e)
         {
             Page.Validate("Order");
