@@ -42,10 +42,17 @@
    -----------------------------------------
      00_CreateDatabase.sql          database creation / attachment check
      01_Schema.sql                  tables + columns + foreign keys +
-                                    check constraints + indexes + demo seed
+                                    check constraints + indexes + the
+                                    reference seed (SellingUnits, ProductCategories)
                                     + reporting views   (idempotent)
      02_ReceiptsAndOrderSource.sql  company receipts + Orders.OrderSource
                                     (idempotent)
+     03_RouteFlow.sql               VehicleStock load attribution +
+                                    route-day uniqueness (idempotent)
+     04_RouteDayAndPricing.sql      route-day closure + ClientOrderId +
+                                    price history (idempotent)
+     05_SeedDemo.sql                demo accounts/catalogue/orders - runs
+                                    only into an EMPTY database (idempotent)
 
    Deploy-Database.ps1 runs every *.sql file in this folder in filename
    order against the connection string read from Web.config, so the order
