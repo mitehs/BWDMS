@@ -936,7 +936,36 @@
         <!-- Line builder (toggled by + Add Products) -->
         <div class="co-builder co-open" id="coBuilder">
 
-            <div class="row g-3 align-items-end">
+            <div class="co-matrix-wrap">
+                <table class="co-matrix">
+                    <thead>
+                        <tr>
+                            <th>Product Variant</th>
+                            <th>pkt</th>
+                            <th>patti</th>
+                            <th>box</th>
+                            <th>Available Quantity in vehicle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <asp:Repeater ID="rptMatrix" runat="server" OnItemCommand="rptMatrix_ItemCommand">
+                            <ItemTemplate>
+                                <asp:HiddenField ID="hdnVariantId" runat="server" Value='<%# Eval("ProductVariantId") %>' />
+                                <tr>
+                                    <td><%# Eval("Label") %></td>
+                                    <td><asp:TextBox ID="txtPkt" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                    <td><asp:TextBox ID="txtPatti" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                    <td><asp:TextBox ID="txtBox" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                    <td><%# Eval("AvailableText") %></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                                            <asp:Button ID="btnAddAll" runat="server" Text="Add All" CssClass="co-btn-primary" OnClick="btnAddAll_Click" />
+</tbody>
+                </table>
+            </div>
+
+            <div class="row g-3 align-items-end" style="display:none">
 
                 <div class="col-md-4">
 
