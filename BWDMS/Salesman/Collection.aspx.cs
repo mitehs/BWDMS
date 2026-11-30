@@ -117,16 +117,14 @@ namespace BWDMS.Salesman
                             WHEN rs.DayOfWeek IS NOT NULL THEN rs.DayOfWeek
                             ELSE r.RouteName
                         END, '-'),
-                    s.OpeningBalance,
-                    s.CreditLimit,
                     -- Total sales (excluding cancelled/returned)
                     ISNULL(Sales.TotalSales, 0) AS TotalSales,
                     -- Total collections
                     ISNULL(Coll.TotalCollections, 0) AS TotalCollections,
                     -- Today's collections
                     ISNULL(TodayColl.TodayAmount, 0) AS TodayCollection,
-                    -- Outstanding = OpeningBalance + TotalSales - TotalCollections
-                    (s.OpeningBalance + ISNULL(Sales.TotalSales, 0) - ISNULL(Coll.TotalCollections, 0)) AS OutstandingBalance
+                    -- Outstanding = Sales - Collections (no opening balance / credit)
+                    (ISNULL(Sales.TotalSales, 0) - ISNULL(Coll.TotalCollections, 0)) AS OutstandingBalance
                 FROM Shops s
                 LEFT JOIN Villages v ON v.VillageId = s.VillageId
                 LEFT JOIN Routes r ON r.RouteId = s.RouteId
