@@ -174,6 +174,204 @@ namespace BWDMS.Salesman
         }
 
 
+        private string PresetShopId
+        {
+            get { return ViewState["PresetShopId"] as string ?? ""; }
+            set { ViewState["PresetShopId"] = value; }
+        }
+
+        private void ApplyPreselectedShop()
+        {
+            int shopId;
+            if (!int.TryParse(Request.QueryString["id"], out shopId) ||
+                shopId <= 0)
+            {
+                return;
+            }
+
+            ListItem item = ddlShop.Items.FindByValue(shopId.ToString());
+            if (item == null)
+            {
+                return;
+            }
+
+            ddlShop.SelectedValue = shopId.ToString();
+            PresetShopId = shopId.ToString();
+            ddlShop.Enabled = false;
+            rfvShop.Enabled = false;
+
+            foreach (ListItem prompt in ddlShop.Items)
+            {
+                if (prompt.Value == "")
+                {
+                    prompt.Text = ddlShop.SelectedItem.Text;
+                }
+            }
+        }
+
+        private void BindMatrix()
+        {
+            string query = @"
+                SELECT
+                    v.ProductVariantId,
+                    Label = p.ProductName + ' - ' + v.VariantName,
+                    AvailableText = CASE
+                        WHEN ISNULL(vs.AvailablePackets, 0) <= 0 THEN '0'
+                        ELSE CONVERT(NVARCHAR(20), vs.AvailablePackets)
+                    END
+                FROM ProductVariants v
+                INNER JOIN Products p ON p.ProductId = v.ProductId
+                OUTER APPLY (
+                    SELECT AvailablePackets = SUM(
+                        ISNULL(LoadedPackets, 0)
+                        - ISNULL(SoldPackets, 0)
+                        - ISNULL(ReturnedPackets, 0)
+                        - ISNULL(DamagedPackets, 0))
+                    FROM VehicleStock vs
+                    WHERE vs.ProductVariantId = v.ProductVariantId
+                      AND (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
+                      AND vs.StockDate = CAST(GETDATE() AS DATE)
+                ) vs
+                WHERE v.IsActive = 1 AND p.IsActive = 1
+                ORDER BY p.ProductName, v.SortOrder, v.VariantName";
+
+            DataTable dt = new DataTable();
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add("@SalesmanId", SqlDbType.Int).Value = SalesmanId;
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd)) { da.Fill(dt); }
+            }
+            rptMatrix.DataSource = dt;
+            rptMatrix.DataBind();
+        }
+
+
+        protected void btnAddAll_Click(object sender, EventArgs e)
+        {
+            foreach (RepeaterItem item in rptMatrix.Items)
+            {
+                AddMatrixRow(item);
+            }
+            BindLines();
+        }
+
+
+        private void AddMatrixRow(RepeaterItem item)
+        {
+            int variantId;
+            HiddenField hdn = (HiddenField)item.FindControl("hdnVariantId");
+            if (hdn == null || !int.TryParse(hdn.Value, out variantId) || variantId <= 0) return;
+
+            string[] cells = { "txtPkt", "txtPatti", "txtBox" };
+            string[] codes = { "PKT", "PTI", "BOX" };
+            for (int k = 0; k < cells.Length; k++)
+            {
+                TextBox box = (TextBox)item.FindControl(cells[k]);
+                int qty;
+                if (box == null || !int.TryParse(box.Text.Trim(), out qty) || qty <= 0) continue;
+
+                int unitId = 0;
+                using (SqlConnection con = DatabaseHelper.GetConnection())
+                {
+                    con.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT UnitId FROM SellingUnits WHERE UnitCode = @Code", con))
+                    {
+                        cmd.Parameters.AddWithValue("@Code", codes[k]);
+                        object val = cmd.ExecuteScalar();
+                        if (val != null && val != DBNull.Value) unitId = Convert.ToInt32(val);
+                    }
+                }
+                if (unitId <= 0) continue;
+
+                int packetsPerUnit;
+                decimal masterPrice;
+                if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice)) continue;
+                AddLine(variantId, unitId, qty, masterPrice);
+            }
+        }
+
+        protected void rptMatrix_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "AddRow") return;
+
+            int variantId;
+            if (!int.TryParse(e.CommandArgument.ToString(), out variantId) || variantId <= 0) return;
+
+            string[] cells = { "txtPkt", "txtPatti", "txtBox" };
+            string[] codes = { "PKT", "PTI", "BOX" };
+
+            for (int i = 0; i < cells.Length; i++)
+            {
+                TextBox box = (TextBox)e.Item.FindControl(cells[i]);
+                int qty;
+                if (box == null || !int.TryParse(box.Text.Trim(), out qty) || qty <= 0) continue;
+
+                int unitId = 0;
+                using (SqlConnection con = DatabaseHelper.GetConnection())
+                {
+                    con.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT UnitId FROM SellingUnits WHERE UnitCode = @Code", con))
+                    {
+                        cmd.Parameters.AddWithValue("@Code", codes[i]);
+                        object val = cmd.ExecuteScalar();
+                        if (val != null && val != DBNull.Value) unitId = Convert.ToInt32(val);
+                    }
+                }
+                if (unitId <= 0) continue;
+
+                int packetsPerUnit;
+                decimal masterPrice;
+                if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice)) continue;
+
+                AddLine(variantId, unitId, qty, masterPrice);
+            }
+
+            BindLines();
+        }
+
+
+        private void AddLine(int variantId, int unitId, int qty, decimal price)
+        {
+            int packetsPerUnit;
+            decimal masterPrice;
+            if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice) || packetsPerUnit <= 0) return;
+
+            DataTable dt = Lines;
+            DataRow existing = null;
+            foreach (DataRow row in dt.Rows)
+            {
+                if (Convert.ToInt32(row["ProductVariantId"]) == variantId &&
+                    Convert.ToInt32(row["UnitId"]) == unitId)
+                { existing = row; break; }
+            }
+
+            if (existing != null)
+            {
+                int newQty = Convert.ToInt32(existing["Quantity"]) + qty;
+                existing["Quantity"] = newQty;
+                existing["QuantityPackets"] = newQty * packetsPerUnit;
+                existing["UnitPrice"] = price;
+                existing["LineTotal"] = Convert.ToInt32(existing["QuantityPackets"]) * price;
+            }
+            else
+            {
+                DataRow row = dt.NewRow();
+                row["Index"] = dt.Rows.Count;
+                row["ProductVariantId"] = variantId;
+                row["ProductName"] = LookupText(@"SELECT p.ProductName FROM ProductVariants v INNER JOIN Products p ON p.ProductId=v.ProductId WHERE v.ProductVariantId=@Id", variantId);
+                row["VariantName"] = LookupText(@"SELECT VariantName FROM ProductVariants WHERE ProductVariantId=@Id", variantId);
+                row["UnitId"] = unitId;
+                row["UnitCode"] = LookupText(@"SELECT UnitCode FROM SellingUnits WHERE UnitId=@Id", unitId);
+                row["Quantity"] = qty;
+                row["QuantityPackets"] = qty * packetsPerUnit;
+                row["UnitPrice"] = price;
+                row["LineTotal"] = qty * packetsPerUnit * price;
+                dt.Rows.Add(row);
+            }
+            Lines = dt;
+        }
+
         private void LoadVariants()
         {
             string query = @"
