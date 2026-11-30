@@ -75,7 +75,7 @@ namespace BWDMS.Dealer
 
             string query = @"
                 SELECT
-                    st.TransactionDate,
+                    TransactionDateText = st.TransactionDate,
                     st.TransactionType,
                     st.ReferenceNo,
                     p.ProductName,
