@@ -92,6 +92,9 @@ namespace BWDMS.Salesman
 
             shopLoaded = LoadShopHeader();
 
+            lnkCreateOrder.HRef =
+                ResolveUrl("~/Salesman/CreateOrder.aspx?id=" + ShopId);
+
             if (!shopLoaded)
             {
                 Response.Redirect("~/Salesman/Shops.aspx?denied=1");
