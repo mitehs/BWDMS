@@ -392,10 +392,16 @@ namespace BWDMS.Salesman
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
-                  AND rs.DayOfWeek = @Today
                   AND rs.IsActive = 1
                   AND r.IsActive = 1
-                ORDER BY r.RouteName, rs.RouteScheduleId;";
+                  AND (rs.IsClosed = 0
+                       OR rs.StockDate <> CAST(GETDATE() AS DATE)
+                       OR rs.StockDate IS NULL)
+                  AND (rs.DayOfWeek = @Today
+                       OR ISNULL(r.RouteType, N'') = N'Order Taking')
+                ORDER BY
+                    CASE WHEN rs.DayOfWeek = @Today THEN 0 ELSE 1 END,
+                    r.RouteName, rs.RouteScheduleId;";
 
             using (SqlConnection con =
                 DatabaseHelper.GetConnection())
