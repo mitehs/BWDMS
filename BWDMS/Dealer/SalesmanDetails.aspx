@@ -133,9 +133,15 @@
             border: 1px solid #e5e7eb;
             border-radius: 10px;
             padding: 16px 18px;
+            min-width: 0;
         }
 
+            .sm-stat > div {
+                min-width: 0;
+            }
+
             .sm-stat i {
+                flex: 0 0 auto;
                 font-size: 24px;
                 color: var(--bw-blue-600, #1d4ed8);
             }
@@ -183,7 +189,13 @@
 
         @media (max-width: 900px) {
             .sm-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .sm-stats {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
