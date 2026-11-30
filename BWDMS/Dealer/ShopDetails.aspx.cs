@@ -124,8 +124,6 @@ namespace BWDMS.Dealer
                     s.Phone,
                     s.Email,
                     s.Address,
-                    s.OpeningBalance,
-                    s.CreditLimit,
                     s.IsActive,
                     s.CreatedAt,
                     VillageName = ISNULL(v.VillageName, '-'),
@@ -200,18 +198,6 @@ namespace BWDMS.Dealer
 
                         lblRoute.Text =
                             reader["RouteName"].ToString();
-
-                        lblOpeningBalance.Text =
-                            Convert.ToDecimal(
-                                reader["OpeningBalance"])
-                                .ToString("N2");
-
-                        lblCreditLimit.Text =
-                            reader["CreditLimit"] == DBNull.Value
-                                ? "-"
-                                : Convert.ToDecimal(
-                                      reader["CreditLimit"])
-                                      .ToString("N2");
 
                         lblCreatedAt.Text =
                             Convert.ToDateTime(
