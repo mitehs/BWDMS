@@ -181,7 +181,7 @@ namespace BWDMS.Salesman
                     o.OrderId,
                     o.OrderNumber,
                     OrderDateText =
-                        CONVERT(NVARCHAR(10), o.OrderDate, 106),
+                        CONVERT(NVARCHAR(11), o.OrderDate, 106),
                     DeliveryDateText =
                         CASE
                             WHEN o.DeliveryDate IS NULL THEN '-'
