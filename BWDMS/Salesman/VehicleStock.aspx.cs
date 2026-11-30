@@ -179,7 +179,7 @@ namespace BWDMS.Salesman
                     FROM VehicleStock vs
                     INNER JOIN Latest l
                         ON l.StockDate = vs.StockDate
-                    WHERE vs.SalesmanId = @SalesmanId
+                    WHERE (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
                     GROUP BY vs.ProductVariantId
                 )
                 SELECT
