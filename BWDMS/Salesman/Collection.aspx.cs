@@ -227,6 +227,26 @@ namespace BWDMS.Salesman
         }
 
 
+        protected void gvShops_RowDataBound(
+            object sender,
+            GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType != DataControlRowType.DataRow)
+            {
+                return;
+            }
+
+            DropDownList ddlMode =
+                (DropDownList)e.Row.FindControl(
+                    "ddlPaymentMode");
+
+            if (ddlMode != null)
+            {
+                LookupHelper.Bind(ddlMode, "PaymentMode");
+            }
+        }
+
+
         protected void gvShops_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
             gvShops.PageIndex = e.NewPageIndex;
