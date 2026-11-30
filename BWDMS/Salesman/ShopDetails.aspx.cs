@@ -124,8 +124,6 @@ namespace BWDMS.Salesman
                     s.OwnerName,
                     s.Phone,
                     s.Address,
-                    s.OpeningBalance,
-                    s.CreditLimit,
                     VillageName = ISNULL(v.VillageName, '-'),
                     RouteName = ISNULL(
                         CASE
