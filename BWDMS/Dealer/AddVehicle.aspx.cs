@@ -63,6 +63,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 if (VehicleId > 0)
                 {
                     SetEditMode();
