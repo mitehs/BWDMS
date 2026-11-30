@@ -741,7 +741,7 @@ packetsPerUnit = Convert.ToInt32(
                 row["QuantityPackets"] =
                     qty * packetsPerUnit;
                 row["UnitPrice"] = price;
-                row["LineTotal"] = qty * price;
+                row["LineTotal"] = qty * packetsPerUnit * price;
 
                 dt.Rows.Add(row);
             }
