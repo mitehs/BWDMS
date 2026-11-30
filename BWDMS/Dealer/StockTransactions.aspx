@@ -80,13 +80,16 @@
         {
             border        : 1px solid #d1d5db;
             border-radius : 6px;
-            overflow      : hidden;
+            overflow-x    : auto;
+            overflow-y    : hidden;
+            overscroll-behavior-x: contain;
             background    : #fff;
         }
 
         .vs-table
         {
             width          : 100%;
+            min-width      : 560px;
             border-collapse: collapse;
         }
 
