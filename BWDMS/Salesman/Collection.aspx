@@ -186,11 +186,7 @@
                     CssClass="form-select"
                     AutoPostBack="true"
                     OnSelectedIndexChanged="FilterChanged">
-                    <asp:ListItem Text="All Shops" Value="all" />
-                    <asp:ListItem Text="Has Outstanding" Value="outstanding" />
-                    <asp:ListItem Text="Over Credit Limit" Value="overlimit" />
-                    <asp:ListItem Text="Collected Today" Value="collectedtoday" />
-                </asp:DropDownList>
+                    </asp:DropDownList>
             </div>
         </div>
 
