@@ -79,6 +79,8 @@ namespace BWDMS.Salesman
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
+                  AND rs.IsActive = 1
+                  AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
                 ORDER BY rs.RouteScheduleId";
 
             DataTable dt = RunQuery(query);
