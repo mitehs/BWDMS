@@ -294,9 +294,7 @@ namespace BWDMS.Salesman
                              FROM Orders o
                              WHERE o.ShopId = @ShopId
                                AND o.OrderDate >= @VisitCutOff),
-                            0),
-                    OpeningBalance = s.OpeningBalance,
-                    CreditLimit = s.CreditLimit
+                            0)
                 FROM Shops s
                 WHERE s.ShopId = @ShopId";
 
