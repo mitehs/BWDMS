@@ -61,9 +61,13 @@
             background: #ffffff;
             border: 1px solid #e4e4e7;
             border-radius: 12px;
-            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+            overscroll-behavior-x: contain;
             box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
         }
+
+        .rt-card table { min-width: 640px; }
 
         /* --- STATUS TEXT --- */
         .rt-status {
