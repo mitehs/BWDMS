@@ -96,14 +96,35 @@ namespace BWDMS.Salesman
                                   AND rvs.IsActive = 1
                             ),
                             0),
-                    rs.IsActive
+                    rs.IsActive,
+                    ISNULL(rs.IsClosed, 0) AS IsClosed,
+                    rs.StockDate
                 FROM RouteSchedules rs
                 INNER JOIN Routes r
                     ON r.RouteId = rs.RouteId
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
-                ORDER BY r.RouteName, rs.RouteScheduleId";
+                  AND rs.IsActive = 1
+                  AND r.IsActive = 1
+                  AND
+                  (
+                      (
+                          rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                          AND
+                          (
+                              ISNULL(rs.IsClosed, 0) = 0
+                              OR rs.StockDate IS NULL
+                              OR rs.StockDate <> CAST(GETDATE() AS DATE)
+                          )
+                      )
+                      OR ISNULL(r.RouteType, N'') = N'Order Taking'
+                  )
+                ORDER BY
+                    CASE WHEN rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                              AND ISNULL(rs.IsClosed, 0) = 0
+                         THEN 0 ELSE 1 END,
+                    r.RouteName, rs.RouteScheduleId";
 
             using (SqlConnection con = DatabaseHelper.GetConnection())
             {
