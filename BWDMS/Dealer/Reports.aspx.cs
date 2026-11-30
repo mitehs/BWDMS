@@ -121,6 +121,9 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlReport, "DealerReportType");
                 LoadUiFields();
                 LoadDashboard();
             }
