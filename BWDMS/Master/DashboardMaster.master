@@ -12,13 +12,8 @@
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
-
-    <title>
-        <asp:ContentPlaceHolder ID="TitleContent"
-            runat="server">
-            BWDMS
-        </asp:ContentPlaceHolder>
-    </title>
+    <title><%= string.IsNullOrEmpty(Page.Title) ? "BWDMS" : Page.Title %></title>
+    <asp:ContentPlaceHolder ID="TitleContent" runat="server" Visible="false" />
 
 
     <!-- Bootstrap CSS -->
