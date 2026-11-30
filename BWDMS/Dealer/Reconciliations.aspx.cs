@@ -57,6 +57,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlApprovedFilter, "ApprovalFilter");
+
+
                 LoadReconciliations();
 
                 if (Request.QueryString["saved"] == "1")
