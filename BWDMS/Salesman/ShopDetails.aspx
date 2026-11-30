@@ -328,16 +328,6 @@
                 <asp:Label ID="lblAddress" runat="server" Text="-"></asp:Label>
             </div>
 
-            <div class="sd-label">Credit Limit</div>
-            <div class="sd-value">
-                <asp:Label ID="lblCreditLimit" runat="server" Text="-"></asp:Label>
-            </div>
-
-            <div class="sd-label">Opening Balance</div>
-            <div class="sd-value">
-                <asp:Label ID="lblOpeningBalance" runat="server" Text="-"></asp:Label>
-            </div>
-
             <div class="sd-label">Last Order</div>
             <div class="sd-value">
                 <asp:Label ID="lblLastOrder" runat="server" Text="-"></asp:Label>
