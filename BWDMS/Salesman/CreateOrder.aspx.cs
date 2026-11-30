@@ -1394,7 +1394,21 @@ packetsPerUnit = Convert.ToInt32(
             string query = @"
                 SELECT
                     s.DealerId,
-                    ISNULL(s.RouteScheduleId, 0)
+                    ISNULL(
+                        s.RouteScheduleId,
+                        (
+                            SELECT TOP 1 rs2.RouteScheduleId
+                            FROM RouteSchedules rs2
+                            WHERE rs2.RouteId = s.RouteId
+                              AND rs2.SalesmanId = @SalesmanId
+                              AND rs2.IsActive = 1
+                            ORDER BY
+                                CASE WHEN rs2.DayOfWeek =
+                                          DATENAME(WEEKDAY, GETDATE())
+                                     THEN 0 ELSE 1 END,
+                                rs2.RouteScheduleId
+                        )
+                    ) AS ScheduleId
                 FROM Shops s
                 WHERE s.ShopId = @ShopId
                   AND s.IsActive = 1
