@@ -896,20 +896,10 @@
 
                 <h5>Payment Method</h5>
 
-                <label class="co-pay-opt">
-                    <input type="radio"
-                           name="coPaymentMethod"
-                           value="Cash"
-                           checked="checked" />
-                    cash
-                </label>
-
-                <label class="co-pay-opt">
-                    <input type="radio"
-                           name="coPaymentMethod"
-                           value="UPI" />
-                    UPI
-                </label>
+                <asp:Literal
+                    ID="litPaymentMethods"
+                    runat="server">
+                </asp:Literal>
 
             </div>
 
