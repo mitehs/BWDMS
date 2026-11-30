@@ -97,8 +97,13 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                litPaymentMethods.Text = RenderPaymentMethods();
                 LoadShops();
+                ApplyPreselectedShop();
                 LoadVariants();
+                BindMatrix();
                 LoadUnits(0);
 
                 txtOrderDate.Text =
