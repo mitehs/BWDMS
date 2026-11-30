@@ -1531,7 +1531,6 @@
             return groupInvalid('LineAdd');
         }
         document.addEventListener('DOMContentLoaded', function () {
-            refreshBadge();
 
             var detailsBtn = document.getElementById('btnDetails');
             if (detailsBtn) {
