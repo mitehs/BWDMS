@@ -114,24 +114,6 @@ namespace BWDMS.Dealer
         protected global::System.Web.UI.WebControls.Label lblCreatedAt;
 
         /// <summary>
-        /// lblOpeningBalance control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOpeningBalance;
-
-        /// <summary>
-        /// lblCreditLimit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCreditLimit;
-
-        /// <summary>
         /// lblTotalOrders control.
         /// </summary>
         /// <remarks>
