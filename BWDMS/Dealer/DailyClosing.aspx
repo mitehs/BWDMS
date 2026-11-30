@@ -33,7 +33,11 @@
         }
 
         .ch-card { background: #fff; border: 1px solid #d5d5da; border-radius: 10px; }
+        /* History table scrolls horizontally on narrow screens instead
+           of pushing the whole page wider. */
+        .ch-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
         .ch-card table { margin-bottom: 0; }
+        .ch-scroll table.table { min-width: 560px; }
         .ch-card thead th {
             background: #e6e6e6; color: #222; font-size: 14px; font-weight: 600;
             padding: 15px 22px; border-bottom: none;
@@ -107,7 +111,7 @@
 
     <!-- Closing History table -->
 
-    <div class="ch-card">
+    <div class="ch-card ch-scroll">
 
         <table class="table align-middle mb-0">
 
