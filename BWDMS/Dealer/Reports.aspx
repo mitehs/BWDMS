@@ -23,8 +23,13 @@
         .vl-shell { max-width: 980px; margin: 0 auto; }
         .vl-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
         .vl-head h3 { margin: 0; font-size: 1.55rem; font-weight: 700; color: #111827; }
-        .vl-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
-        .vl-card { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 26px 24px; box-shadow: 0 1px 3px rgba(16,24,40,.05); }
+        /* minmax(0, 1fr) keeps the right track from expanding to the
+           <select> intrinsic width; below 992px (sidebar/off-canvas
+           widths) the two columns collapse to one so the page never
+           scrolls sideways. */
+        .vl-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start; }
+        .vl-card { min-width: 0; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 26px 24px; box-shadow: 0 1px 3px rgba(16,24,40,.05); }
+        @media (max-width: 991.98px) { .vl-grid { grid-template-columns: minmax(0, 1fr); } }
         .vl-card h5 { margin: 0 0 22px; font-size: 1.1rem; font-weight: 600; color: #1f2937; }
         .vl-field { margin-bottom: 20px; }
         .vl-field:last-child { margin-bottom: 0; }
@@ -38,12 +43,12 @@
         .vl-total { display: flex; justify-content: flex-end; align-items: center; gap: 46px; padding: 10px 18px 0; }
         .vl-total span { font-size: 1.05rem; color: #1f2937; }
         .vl-total strong { font-size: 1.05rem; color: #111827; border-top: 1px solid #9aa1ad; padding-top: 6px; min-width: 86px; text-align: right; display: inline-block; }
-        .vl-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 22px; }
+        .vl-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
         .vl-actions .btn { min-width: 150px; border-radius: 8px; padding: .55rem 1.4rem; font-size: .98rem; }
         .btn-vl-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
         .btn-vl-primary:hover { background: #4338ca; border-color: #4338ca; color: #fff; }
         .vl-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-        .vl-filters .form-select, .vl-filters .form-control { border: 1px solid #cfd4dc; border-radius: 7px; padding: .4rem .6rem; font-size: .88rem; }
+        .vl-filters .form-select, .vl-filters .form-control { min-width: 0; flex: 1 1 140px; border: 1px solid #cfd4dc; border-radius: 7px; padding: .4rem .6rem; font-size: .88rem; }
         .vl-empty { text-align: center; color: #8b94a8; padding: 26px 0; }
     </style>
 
@@ -149,46 +154,7 @@
                         AutoPostBack="true"
                         OnSelectedIndexChanged="ddlReport_SelectedIndexChanged">
 
-                        <asp:ListItem Text="Stock Summary" Value="stock" Selected="True">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Low Stock" Value="low">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Orders by Status" Value="orderstatus">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Sales by Shop" Value="shop">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Stock Movement" Value="movement">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Orders by Date" Value="orderdate">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Sales by Product" Value="salesproduct">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Sales by Salesman" Value="salesbysalesman">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Sales by Route / Village" Value="salesbyroute">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Orders by Source" Value="ordersource">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Company Receipts" Value="receipts">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Vehicle Reconciliation" Value="recon">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Returns &amp; Damaged" Value="returns">
-                        </asp:ListItem>
-
-                    </asp:DropDownList>
+                        </asp:DropDownList>
 
                     <asp:TextBox
                         ID="txtFromDate"
