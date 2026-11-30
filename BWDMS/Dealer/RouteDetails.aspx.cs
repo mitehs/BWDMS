@@ -236,11 +236,15 @@ namespace BWDMS.Dealer
                     s.ShopName,
                     VillageName = ISNULL(v.VillageName, '-')
                 FROM Shops s
+                INNER JOIN RouteVillages rv
+                    ON rv.VillageId = s.VillageId
+                   AND rv.RouteId = @RouteId
+                   AND rv.IsActive = 1
                 LEFT JOIN Villages v
                     ON v.VillageId = s.VillageId
-                WHERE s.RouteId = @RouteId
-                  AND s.DealerId = @DealerId
-                ORDER BY s.ShopName";
+                WHERE s.DealerId = @DealerId
+                  AND s.IsActive = 1
+                ORDER BY rv.VisitSequence, s.ShopName";
 
             using (SqlConnection con =
                 DatabaseHelper.GetConnection())
