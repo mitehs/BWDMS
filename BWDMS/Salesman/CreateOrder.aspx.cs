@@ -874,6 +874,23 @@ packetsPerUnit = Convert.ToInt32(
         }
 
 
+        private decimal LookupDecimal(string query, int id)
+        {
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+                    cmd.Parameters.Add("@PriceDate", SqlDbType.Date).Value = OrderDateForPricing();
+                    con.Open();
+                    object value = cmd.ExecuteScalar();
+                    return value == null || value == DBNull.Value
+                        ? 0m
+                        : Convert.ToDecimal(value);
+                }
+            }
+        }
+
         private string LookupText(
             string query,
             int id)
