@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Shop">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Shop">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -301,35 +298,6 @@
             <div class="col-md-6">
 
                 <label class="form-label fw-semibold">
-                    Opening Balance
-                </label>
-
-
-                <asp:TextBox
-                    ID="txtOpeningBalance"
-                    runat="server"
-                    CssClass="form-control"
-                    MaxLength="9"
-                    placeholder="0.00">
-                </asp:TextBox>
-
-
-                <asp:RegularExpressionValidator
-                    ID="revOpeningBalance"
-                    runat="server"
-                    ControlToValidate="txtOpeningBalance"
-                    ValidationExpression="^-?\d{0,7}(\.\d{1,2})?$"
-                    ErrorMessage="Enter a valid opening balance."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RegularExpressionValidator>
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label fw-semibold">
                     Route
                 </label>
 
@@ -362,7 +330,7 @@
             <div class="col-md-6">
 
                 <label class="form-label fw-semibold">
-                    Route Schedule
+                    Route Schedule <span class="text-muted fw-normal">(optional)</span>
                 </label>
 
 
@@ -376,44 +344,6 @@
                     runat="server"
                     CssClass="form-select">
                 </asp:DropDownList>
-
-                <asp:RequiredFieldValidator
-                    ID="rfvddlSchedule"
-                    runat="server"
-                    ControlToValidate="ddlSchedule"
-                    ErrorMessage="This field is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label fw-semibold">
-                    Credit Limit
-                </label>
-
-
-                <asp:TextBox
-                    ID="txtCreditLimit"
-                    runat="server"
-                    CssClass="form-control"
-                    MaxLength="9"
-                    placeholder="0.00">
-                </asp:TextBox>
-
-
-                <asp:RegularExpressionValidator
-                    ID="revCreditLimit"
-                    runat="server"
-                    ControlToValidate="txtCreditLimit"
-                    ValidationExpression="^\d{0,7}(\.\d{1,2})?$"
-                    ErrorMessage="Credit limit cannot be negative."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RegularExpressionValidator>
 
             </div>
 
@@ -430,13 +360,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Active" Value="1" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Inactive" Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlStatus"
