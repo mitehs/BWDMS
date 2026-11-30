@@ -1194,7 +1194,7 @@ packetsPerUnit = Convert.ToInt32(
                                 cmd.Parameters.Add(
                                     "@OrderType",
                                     SqlDbType.NVarChar,
-                                    60).Value = "Order Taking";
+                                    60).Value = orderType;
 
                                 cmd.Parameters.Add(
                                     "@OrderDate",
