@@ -1742,8 +1742,7 @@
             function backToForm() {
                 ['coDetails', 'coBuilder', 'MainContent_pnlLines',
                  'MainContent_pnlNoLines', 'btnAddProducts',
-                 'MainContent_lblMessage',
-                 'offlineNote'].forEach(sumShow);
+                 'MainContent_lblMessage'].forEach(sumShow);
 
                 Array.prototype.forEach.call(
                     document.querySelectorAll(
