@@ -70,6 +70,11 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 if (CategoryId > 0)
                 {
                     SetEditMode();
