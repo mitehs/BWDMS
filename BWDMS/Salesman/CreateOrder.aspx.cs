@@ -1343,14 +1343,17 @@ packetsPerUnit = Convert.ToInt32(
                             // end-of-day count is checked against.
                             // ----------------------------
 
-                            IssueFromVehicle(
-                                con,
-                                tx,
-                                dealerId,
-                                scheduleId,
-                                orderDate,
-                                orderNumber,
-                                lines);
+                            if (readyStock)
+                            {
+                                IssueFromVehicle(
+                                    con,
+                                    tx,
+                                    dealerId,
+                                    scheduleId,
+                                    orderDate,
+                                    orderNumber,
+                                    lines);
+                            }
 
                             tx.Commit();
                         }
