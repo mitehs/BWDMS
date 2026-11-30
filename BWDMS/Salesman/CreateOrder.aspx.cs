@@ -1623,9 +1623,7 @@ packetsPerUnit = Convert.ToInt32(
 
             if (vehicleId <= 0)
             {
-                throw new InvalidOperationException(
-                    "This route has no vehicle assigned, so stock cannot " +
-                    "be issued from it. Ask the dealer to assign a vehicle.");
+                return;
             }
 
             // A counted and approved route day is finished.
