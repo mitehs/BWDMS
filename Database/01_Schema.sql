@@ -33,7 +33,16 @@ BEGIN
         PasswordHash NVARCHAR(512)     NOT NULL,
         Role         NVARCHAR(40)      NOT NULL,
         IsActive     BIT               NOT NULL CONSTRAINT DF_Users_IsActive DEFAULT (1),
-        CreatedAt    DATETIME          NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT (GETDATE())
+        CreatedAt    DATETIME          NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT (GETDATE()),
+
+        /* Dealer profile fields captured by Admin/AddDealer.aspx.
+           Nullable because non-dealer accounts never fill them in. */
+        Username     NVARCHAR(100)     NULL,
+        OwnerName    NVARCHAR(200)     NULL,
+        Address      NVARCHAR(500)     NULL,
+        City         NVARCHAR(100)     NULL,
+        State        NVARCHAR(100)     NULL,
+        Pincode      NVARCHAR(20)      NULL
     );
 
     CREATE UNIQUE INDEX UQ_Users_Email ON dbo.Users (Email);
@@ -49,6 +58,7 @@ BEGIN
         Taluka      NVARCHAR(200)     NULL,
         District    NVARCHAR(200)     NULL,
         Pincode     NVARCHAR(20)      NULL,
+        DealerId    INT               NULL,
         IsActive    BIT               NOT NULL CONSTRAINT DF_Villages_IsActive DEFAULT (1),
         CreatedAt   DATETIME          NOT NULL CONSTRAINT DF_Villages_CreatedAt DEFAULT (GETDATE()),
         UpdatedAt   DATETIME          NULL
@@ -219,6 +229,50 @@ IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
 IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
    AND COL_LENGTH('dbo.Users', 'UpdatedAt') IS NULL
     ALTER TABLE dbo.Users ADD UpdatedAt DATETIME NULL;
+
+/* Dealer profile fields used by Admin/AddDealer.aspx. */
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'Username') IS NULL
+    ALTER TABLE dbo.Users ADD Username NVARCHAR(100) NULL;
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'OwnerName') IS NULL
+    ALTER TABLE dbo.Users ADD OwnerName NVARCHAR(200) NULL;
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'Address') IS NULL
+    ALTER TABLE dbo.Users ADD Address NVARCHAR(500) NULL;
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'City') IS NULL
+    ALTER TABLE dbo.Users ADD City NVARCHAR(100) NULL;
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'State') IS NULL
+    ALTER TABLE dbo.Users ADD State NVARCHAR(100) NULL;
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND COL_LENGTH('dbo.Users', 'Pincode') IS NULL
+    ALTER TABLE dbo.Users ADD Pincode NVARCHAR(20) NULL;
+
+
+GO
+
+/* Uniqueness for Username, mirroring UQ_Users_Username above.
+   Filtered so NULL usernames (non-dealer accounts) never collide.
+
+   This needs its own batch: it is a separate statement from the
+   ALTER TABLE that creates the column, and SQL Server resolves
+   column names when it compiles a batch. */
+
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM sys.indexes
+                   WHERE name = 'UQ_Users_Username'
+                     AND object_id = OBJECT_ID('dbo.Users'))
+    CREATE UNIQUE INDEX UQ_Users_Username
+        ON dbo.Users (Username)
+        WHERE Username IS NOT NULL;
 
 IF OBJECT_ID('dbo.Vehicles', 'U') IS NOT NULL
    AND COL_LENGTH('dbo.Vehicles', 'DealerId') IS NULL
