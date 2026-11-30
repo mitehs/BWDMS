@@ -359,6 +359,102 @@ namespace BWDMS.Salesman
         }
 
 
+        protected void btnSummaryClose_Click(
+            object sender,
+            EventArgs e)
+        {
+            var summary = new System.Text.StringBuilder();
+
+            string stockQuery = @"
+                SELECT
+                    p.ProductName + ' - ' + v.VariantName AS Product,
+                    SUM(
+                        ISNULL(vs.LoadedPackets, 0)
+                        - ISNULL(vs.SoldPackets, 0)
+                        - ISNULL(vs.ReturnedPackets, 0)
+                        - ISNULL(vs.DamagedPackets, 0)
+                    ) AS Remaining
+                FROM VehicleStock vs
+                INNER JOIN ProductVariants v
+                    ON v.ProductVariantId = vs.ProductVariantId
+                INNER JOIN Products p
+                    ON p.ProductId = v.ProductId
+                WHERE (vs.SalesmanId = @SalesmanId
+                       OR vs.SalesmanId IS NULL)
+                  AND vs.StockDate = CAST(GETDATE() AS DATE)
+                GROUP BY p.ProductName, v.VariantName
+                ORDER BY p.ProductName, v.VariantName";
+
+            int total = 0;
+
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                con.Open();
+
+                using (SqlCommand cmd = new SqlCommand(stockQuery, con))
+                {
+                    cmd.Parameters.Add(
+                        "@SalesmanId",
+                        SqlDbType.Int).Value = SalesmanId;
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int remaining = ToInt(reader["Remaining"]);
+                            total += remaining;
+
+                            summary.Append(
+                                Server.HtmlEncode(
+                                    reader["Product"].ToString()) +
+                                ": " + remaining + " pkt<br />");
+                        }
+                    }
+                }
+
+                if (summary.Length == 0)
+                {
+                    summary.Append("No stock on vehicle.<br />");
+                }
+
+                summary.Insert(0, "Remaining vehicle stock:<br />");
+                summary.Append("<strong>Total: " + total +
+                               " packets</strong>");
+
+                // Close today's ready-stock schedule so no new bills
+                // can be raised against it.
+                using (SqlCommand cmd = new SqlCommand(@"
+                    UPDATE rs
+                    SET IsClosed = 1,
+                        StockDate = CAST(GETDATE() AS DATE),
+                        ClosedAt = GETDATE()
+                    FROM RouteSchedules rs
+                    INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                    WHERE rs.SalesmanId = @SalesmanId
+                      AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                      AND ISNULL(rs.IsClosed, 0) = 0
+                      AND ISNULL(r.RouteType, N'') <> N'Order Taking'", con))
+                {
+                    cmd.Parameters.Add(
+                        "@SalesmanId",
+                        SqlDbType.Int).Value = SalesmanId;
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            ShowMessage(
+                summary.ToString() +
+                "<br />Route closed for today. No more bills can be " +
+                "made. Your order-taking route is now on the dashboard.",
+                true);
+
+            LoadRoute();
+            LoadStock();
+            LoadStops();
+        }
+
+
         private void ShowMessage(
             string message,
             bool success)
