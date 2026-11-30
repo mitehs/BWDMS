@@ -153,22 +153,7 @@
             AutoPostBack="true"
             OnSelectedIndexChanged="FilterChanged">
 
-            <asp:ListItem Text="All Statuses" Value="" Selected="True">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Pending" Value="Pending">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Confirmed" Value="Confirmed">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Dispatched" Value="Dispatched">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Cancelled" Value="Cancelled">
-            </asp:ListItem>
-
-        </asp:DropDownList>
+            </asp:DropDownList>
 
 
         <asp:DropDownList
@@ -177,19 +162,7 @@
             AutoPostBack="true"
             OnSelectedIndexChanged="FilterChanged">
 
-            <asp:ListItem Text="All Sources" Value="" Selected="True">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Beat" Value="Beat">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Telephone" Value="Telephone">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Counter" Value="Counter">
-            </asp:ListItem>
-
-        </asp:DropDownList>
+            </asp:DropDownList>
 
     </div>
 
