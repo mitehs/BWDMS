@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Record Return">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Record Return">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -365,13 +362,7 @@
                                     runat="server"
                                     CssClass="form-select">
 
-                                    <asp:ListItem Text="Good" Value="Good" Selected="True">
-                                    </asp:ListItem>
-
-                                    <asp:ListItem Text="Damaged" Value="Damaged">
-                                    </asp:ListItem>
-
-                                </asp:DropDownList>
+                                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlCondition"
