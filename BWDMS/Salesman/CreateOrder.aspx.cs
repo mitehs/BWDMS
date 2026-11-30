@@ -545,12 +545,28 @@ namespace BWDMS.Salesman
                 }
             }
 
-            if (dt.Rows.Count == 0)
+                        if (dt.Rows.Count == 0)
             {
-                return false;
-            }
+                string code = LookupText(
+                    "SELECT UnitCode FROM SellingUnits WHERE UnitId = @Id",
+                    unitId);
+                if (code == "PKT") packetsPerUnit = 1;
+                else if (code == "PTI") packetsPerUnit = 20;
+                else if (code == "BOX") packetsPerUnit = 200;
+                else return false;
 
-            packetsPerUnit = Convert.ToInt32(
+                price = LookupDecimal(
+                    @"SELECT TOP 1 pp.ShopSellingPrice
+                      FROM ProductPrices pp
+                      INNER JOIN ProductUnitOptions po
+                          ON po.ProductOptionId = pp.ProductOptionId
+                      WHERE po.ProductVariantId = @Id
+                        AND pp.EffectiveFrom <= @PriceDate
+                      ORDER BY pp.EffectiveFrom DESC",
+                    variantId);
+                return packetsPerUnit > 0;
+            }
+packetsPerUnit = Convert.ToInt32(
                 dt.Rows[0]["PacketsPerUnit"]);
 
             price = Convert.ToDecimal(
