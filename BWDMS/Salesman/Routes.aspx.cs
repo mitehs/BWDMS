@@ -160,17 +160,58 @@ namespace BWDMS.Salesman
 
                     int villageCount = Convert.ToInt32(row["VillageCount"]);
 
+                    string routeType =
+                        Convert.ToString(row["RouteType"]);
+                    string day =
+                        Convert.ToString(row["DayOfWeek"]);
+
+                    bool isOrderTaking =
+                        routeType.Equals("Order Taking",
+                            StringComparison.OrdinalIgnoreCase);
+
                     lblRouteName.Text =
                         Convert.ToString(row["RouteName"]);
 
-                    lblVehicle.Text =
-                        Convert.ToString(row["VehicleNumber"]);
+                    lblVehicle.Text = isOrderTaking
+                        ? day
+                        : Convert.ToString(row["VehicleNumber"]);
+
+                    bool isClosed =
+                        row["IsClosed"] != DBNull.Value &&
+                        Convert.ToBoolean(row["IsClosed"]) &&
+                        row["StockDate"] != DBNull.Value &&
+                        Convert.ToDateTime(row["StockDate"]).Date ==
+                        DateTime.Today;
 
                     lblRouteStatus.Text =
-                        isActive ? "On Route" : "Inactive";
+                        isOrderTaking ? "Order Taking"
+                        : isClosed ? "Route Closed"
+                        : isActive ? "On Route" : "Inactive";
 
                     rtPill.Attributes["class"] =
-                        isActive ? "rt-pill" : "rt-pill off";
+                        isActive && !isClosed && !isOrderTaking
+                            ? "rt-pill"
+                            : "rt-pill off";
+
+                    btnSummaryClose.Enabled =
+                        !isOrderTaking && !isClosed;
+
+                    if (isOrderTaking)
+                    {
+                        ShowMessage(
+                            "Today's ready-stock route is closed. " +
+                            "This is your next order-taking route (" +
+                            day + ").",
+                            true);
+                    }
+                    else if (isClosed)
+                    {
+                        ShowMessage(
+                            "Route closed for today. No more bills can " +
+                            "be made. Your order-taking route is now on " +
+                            "the dashboard.",
+                            true);
+                    }
 
                     lblVillages.Text =
                         villageCount == 1
