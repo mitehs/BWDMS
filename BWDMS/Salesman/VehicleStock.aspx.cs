@@ -100,9 +100,9 @@ namespace BWDMS.Salesman
                     FROM VehicleStock vs
                     LEFT JOIN Vehicles v
                         ON v.VehicleId = vs.VehicleId
-                    WHERE vs.SalesmanId = @SalesmanId
-                    ORDER BY vs.StockDate DESC,
-                             vs.VehicleStockId DESC";
+                    WHERE (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
+                      AND vs.StockDate = CAST(GETDATE() AS DATE)
+                    ORDER BY vs.VehicleStockId DESC";
 
                 DataTable fb = RunQuery(fallback);
 
