@@ -57,6 +57,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatusFilter, "StatusFilter");
+
+
                 LoadVillageFilter();
                 LoadShops();
 
@@ -76,6 +81,7 @@ namespace BWDMS.Dealer
                 SELECT VillageId, VillageName
                 FROM Villages
                 WHERE IsActive = 1
+                  AND DealerId = @DealerId
                 ORDER BY VillageName";
 
             using (SqlConnection con =
@@ -84,6 +90,8 @@ namespace BWDMS.Dealer
                 using (SqlCommand cmd =
                     new SqlCommand(query, con))
                 {
+                    cmd.Parameters.AddWithValue(
+                        "@DealerId", DealerId);
                     using (SqlDataAdapter da =
                         new SqlDataAdapter(cmd))
                     {
@@ -119,7 +127,6 @@ namespace BWDMS.Dealer
                     s.OwnerName,
                     s.Phone,
                     s.IsActive,
-                    s.OpeningBalance,
                     VillageName = ISNULL(v.VillageName, '-'),
                     RouteName = ISNULL(
                         CASE
@@ -127,11 +134,6 @@ namespace BWDMS.Dealer
                                  OR r.RouteCode = '' THEN r.RouteName
                             ELSE r.RouteCode + ' - ' + r.RouteName
                         END, '-'),
-                    OpeningBalanceText =
-                        CASE
-                            WHEN s.OpeningBalance IS NULL THEN '-'
-                            ELSE CONVERT(NVARCHAR(20), s.OpeningBalance)
-                        END,
                     OrderCount =
                         ISNULL(
                             (SELECT COUNT(*)
