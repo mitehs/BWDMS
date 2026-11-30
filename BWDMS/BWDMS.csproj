@@ -75,6 +75,7 @@
     <Content Include="Admin\AddDealer.aspx" />
     <Content Include="Admin\AddProduct.aspx" />
     <Content Include="Admin\AddUser.aspx" />
+    <Content Include="Admin\AddDealerStock.aspx" />
     <Content Include="Admin\AddVariant.aspx" />
     <Content Include="Admin\Categories.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
@@ -227,9 +228,16 @@
     <Compile Include="Admin\AddProduct.aspx.designer.cs">
       <DependentUpon>AddProduct.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\AddDealerStock.aspx.cs">
+      <DependentUpon>AddDealerStock.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Admin\AddVariant.aspx.cs">
       <DependentUpon>AddVariant.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AddDealerStock.aspx.designer.cs">
+      <DependentUpon>AddDealerStock.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\AddVariant.aspx.designer.cs">
       <DependentUpon>AddVariant.aspx</DependentUpon>
@@ -301,6 +309,7 @@
     <Compile Include="Data\CsvExport.cs" />
     <Compile Include="Data\DatabaseHelper.cs" />
     <Compile Include="Data\GridPager.cs" />
+    <Compile Include="Data\LookupHelper.cs" />
     <Compile Include="Data\InventoryPdfParser.cs" />
     <Compile Include="Data\PasswordHelper.cs" />
     <Compile Include="Data\RouteScheduleSync.cs" />
