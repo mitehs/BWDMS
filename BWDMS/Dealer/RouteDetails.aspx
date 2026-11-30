@@ -37,7 +37,10 @@
         .rd-info p b { font-weight: 700; }
         .rd-table-card { border: 1px solid #d9d9d9; border-radius: 10px; overflow: hidden; }
         .rd-table-card h5 { font-size: 1.15rem; font-weight: 700; color: #111; margin: 0; padding: 20px 24px; border-bottom: 1px solid #d9d9d9; }
-        .rd-table { width: 100%; border-collapse: collapse; }
+        /* Only the table region scrolls on narrow screens; the h5
+           header stays put. */
+        .rd-table-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+        .rd-table { width: 100%; min-width: 560px; border-collapse: collapse; }
         .rd-table th, .rd-table td { border: 1px solid #d9d9d9; padding: 16px 24px; text-align: left; font-size: 1rem; }
         .rd-table th { font-weight: 700; color: #111; background: #fff; }
         .rd-table td { color: #111; font-weight: 600; }
@@ -155,6 +158,8 @@
                     Shop in this Route
                 </h5>
 
+                <div class="rd-table-scroll">
+
                 <asp:GridView
                     ID="gvShops"
                     runat="server"
@@ -189,6 +194,8 @@
                     </EmptyDataTemplate>
 
                 </asp:GridView>
+
+                </div>
 
             </div>
 
