@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using BWDMS.Data;
@@ -58,6 +58,10 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 string id =
                     Request.QueryString["id"];
 
@@ -470,6 +474,7 @@ namespace BWDMS.Dealer
                                 District,
                                 Pincode,
                                 IsActive,
+                                DealerId,
                                 CreatedAt
                             )
                             VALUES
@@ -479,6 +484,7 @@ namespace BWDMS.Dealer
                                 @District,
                                 @Pincode,
                                 @IsActive,
+                                @DealerId,
                                 GETDATE()
                             )";
 
@@ -527,6 +533,10 @@ namespace BWDMS.Dealer
                                 SqlDbType.Bit).Value =
                                 isActive;
 
+                            cmd.Parameters.Add(
+                                "@DealerId",
+                                SqlDbType.Int).Value =
+                                Convert.ToInt32(Session["UserId"]);
 
                             cmd.ExecuteNonQuery();
                         }
