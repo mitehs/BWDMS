@@ -1010,13 +1010,14 @@
 
                     </label>
 
-                    <asp:DropDownList
+                    <asp:RadioButtonList
                         ID="ddlUnit"
                         runat="server"
-                        CssClass="form-select form-select-sm"
+                        CssClass="co-inline-options"
+                        RepeatDirection="Horizontal"
                         AutoPostBack="true"
                         OnSelectedIndexChanged="LineInputsChanged">
-                    </asp:DropDownList>
+                    </asp:RadioButtonList>
 
                     <asp:RequiredFieldValidator
                         ID="rfvUnit"
