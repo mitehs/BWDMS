@@ -56,6 +56,11 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatusFull");
+
+
                 bool orderPlaced =
                     Request.QueryString["saved"] == "1" &&
                     ShowOrderSuccess();
