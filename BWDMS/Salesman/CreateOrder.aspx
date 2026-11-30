@@ -845,7 +845,8 @@
                     </thead>
 
                     <tbody id="coSumBody">
-                    </tbody>
+                        
+</tbody>
 
                 </table>
 
