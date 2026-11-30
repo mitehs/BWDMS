@@ -110,10 +110,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Active" Value="1" />
-                    <asp:ListItem Text="Inactive" Value="0" />
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlStatus"
