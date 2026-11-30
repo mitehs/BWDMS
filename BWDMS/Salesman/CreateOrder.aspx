@@ -1714,8 +1714,7 @@
 
                 ['coDetails', 'coBuilder', 'MainContent_pnlLines',
                  'MainContent_pnlNoLines', 'btnAddProducts',
-                 'MainContent_lblMessage',
-                 'offlineNote'].forEach(sumHide);
+                 'MainContent_lblMessage'].forEach(sumHide);
 
                 Array.prototype.forEach.call(
                     document.querySelectorAll(
