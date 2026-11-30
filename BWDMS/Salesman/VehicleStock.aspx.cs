@@ -153,7 +153,8 @@ namespace BWDMS.Salesman
                 (
                     SELECT MAX(StockDate) AS StockDate
                     FROM VehicleStock
-                    WHERE SalesmanId = @SalesmanId
+                    WHERE (SalesmanId = @SalesmanId OR SalesmanId IS NULL)
+                      AND StockDate = CAST(GETDATE() AS DATE)
                 ),
                 Stock AS
                 (
