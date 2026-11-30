@@ -98,7 +98,7 @@ namespace BWDMS.Salesman
                 SELECT
                     o.OrderNumber,
                     OrderDateText =
-                        CONVERT(NVARCHAR(10), o.OrderDate, 106),
+                        CONVERT(NVARCHAR(11), o.OrderDate, 106),
                     o.GrandTotal,
                     s.ShopName
                 FROM Orders o
