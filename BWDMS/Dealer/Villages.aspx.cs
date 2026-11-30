@@ -61,6 +61,7 @@ namespace BWDMS.Dealer
                         Pincode,
                         IsActive
                     FROM Villages
+                    WHERE DealerId = @DealerId
                     ORDER BY
                         VillageName ASC";
 
@@ -74,6 +75,9 @@ namespace BWDMS.Dealer
                     using (SqlCommand cmd =
                         new SqlCommand(query, con))
                     {
+                        cmd.Parameters.AddWithValue(
+                            "@DealerId",
+                            Convert.ToInt32(Session["UserId"]));
                         using (SqlDataAdapter da =
                             new SqlDataAdapter(cmd))
                         {
