@@ -1812,13 +1812,15 @@ packetsPerUnit = Convert.ToInt32(
         {
             string query = @"
                 SELECT CASE
-                           WHEN IsClosed = 1
-                                AND StockDate = @StockDate
+                           WHEN rs.IsClosed = 1
+                                AND rs.StockDate = @StockDate
                            THEN 1
                            ELSE 0
                        END
-                FROM RouteSchedules
-                WHERE RouteScheduleId = @RouteScheduleId";
+                FROM RouteSchedules rs
+                INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                WHERE rs.RouteScheduleId = @RouteScheduleId
+                  AND ISNULL(r.RouteType, N'') <> N'Order Taking'";
 
             using (SqlCommand cmd =
                 new SqlCommand(query, con, tx))
