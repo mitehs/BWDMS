@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Company Receipt">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Company Receipt">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
