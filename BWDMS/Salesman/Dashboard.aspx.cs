@@ -383,6 +383,8 @@ namespace BWDMS.Salesman
             string query = @"
                 SELECT TOP 1
                     r.RouteName,
+                    ISNULL(r.RouteType, N'') AS RouteType,
+                    rs.DayOfWeek,
                     ISNULL(NULLIF(LTRIM(RTRIM(v.VehicleNumber)), ''), '') AS VehicleNumber
                 FROM RouteSchedules rs
                 INNER JOIN Routes r
