@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Route">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Route">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -213,32 +210,7 @@
                     AutoPostBack="false"
                     CssClass="form-select">
 
-                    <asp:ListItem
-                        Text="-- Select Type --"
-                        Value="">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Order Taking"
-                        Value="Order Taking">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Delivery"
-                        Value="Delivery">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Collection"
-                        Value="Collection">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Mixed"
-                        Value="Mixed">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlRouteType"
@@ -279,42 +251,7 @@
                     RepeatDirection="Horizontal"
                     RepeatLayout="Flow">
 
-                    <asp:ListItem
-                        Text="Monday"
-                        Value="Monday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Tuesday"
-                        Value="Tuesday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Wednesday"
-                        Value="Wednesday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Thursday"
-                        Value="Thursday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Friday"
-                        Value="Friday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Saturday"
-                        Value="Saturday">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Sunday"
-                        Value="Sunday">
-                    </asp:ListItem>
-
-                </asp:CheckBoxList>
+                    </asp:CheckBoxList>
 
 
                 <div class="form-text">
@@ -467,18 +404,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem
-                        Text="Active"
-                        Value="1"
-                        Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Inactive"
-                        Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlStatus"
