@@ -74,10 +74,12 @@
             background   : #ffffff;
             border       : 1px solid #d1d5db;
             border-radius: 10px;
-            overflow     : hidden;
+            overflow-x  : auto;
+            overflow-y  : hidden;
+            overscroll-behavior-x: contain;
         }
 
-        .wh-card table { margin-bottom: 0; }
+        .wh-card table { margin-bottom: 0; min-width: 640px; }
 
         .wh-card thead th {
             background   : #d9d9d9;
@@ -202,19 +204,7 @@
             AutoPostBack="true"
             OnSelectedIndexChanged="FilterChanged">
 
-            <asp:ListItem Text="All Stock" Value="" Selected="True">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Low / Out of Stock" Value="low">
-            </asp:ListItem>
-
-            <asp:ListItem Text="Out of Stock" Value="out">
-            </asp:ListItem>
-
-            <asp:ListItem Text="In Stock" Value="ok">
-            </asp:ListItem>
-
-        </asp:DropDownList>
+            </asp:DropDownList>
 
     </div>
 
@@ -255,6 +245,24 @@
                     <asp:BoundField
                         DataField="PacketText"
                         HeaderText="Packet"
+                        ItemStyle-CssClass="col-right"
+                        HeaderStyle-CssClass="col-right" />
+
+                    <asp:BoundField
+                        DataField="PrintedPriceText"
+                        HeaderText="Purchase Price"
+                        ItemStyle-CssClass="col-right"
+                        HeaderStyle-CssClass="col-right" />
+
+                    <asp:BoundField
+                        DataField="DealerPriceText"
+                        HeaderText="Dealer Price"
+                        ItemStyle-CssClass="col-right"
+                        HeaderStyle-CssClass="col-right" />
+
+                    <asp:BoundField
+                        DataField="ShopPriceText"
+                        HeaderText="Selling Price"
                         ItemStyle-CssClass="col-right"
                         HeaderStyle-CssClass="col-right" />
 
