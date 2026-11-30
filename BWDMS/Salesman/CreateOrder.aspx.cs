@@ -813,7 +813,7 @@ packetsPerUnit = Convert.ToInt32(
             line["QuantityPackets"] =
                 quantity * packetsPerUnit;
             line["LineTotal"] =
-                quantity *
+                Convert.ToInt32(line["QuantityPackets"]) *
                 Convert.ToDecimal(line["UnitPrice"]);
 
             Lines = dt;
