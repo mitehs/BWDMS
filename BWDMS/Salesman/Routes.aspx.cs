@@ -319,25 +319,21 @@ namespace BWDMS.Salesman
                             ELSE 0
                         END
                 FROM Shops s
-                LEFT JOIN Villages vi
+                INNER JOIN Villages vi
                     ON vi.VillageId = s.VillageId
+                INNER JOIN RouteVillages rv
+                    ON rv.VillageId = s.VillageId
+                   AND rv.IsActive = 1
+                INNER JOIN Routes r
+                    ON r.RouteId = rv.RouteId
+                   AND r.IsActive = 1
+                INNER JOIN RouteSchedules rs
+                    ON rs.RouteId = r.RouteId
+                   AND rs.SalesmanId = @SalesmanId
+                   AND rs.IsActive = 1
+                   AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
                 WHERE s.IsActive = 1
-                  AND
-                  (
-                    s.RouteScheduleId IN
-                    (
-                        SELECT rs2.RouteScheduleId
-                        FROM RouteSchedules rs2
-                        WHERE rs2.SalesmanId = @SalesmanId
-                    )
-                    OR s.RouteId IN
-                    (
-                        SELECT rs3.RouteId
-                        FROM RouteSchedules rs3
-                        WHERE rs3.SalesmanId = @SalesmanId
-                    )
-                  )
-                ORDER BY s.ShopName";
+                ORDER BY rs.DayOfWeek, rv.VisitSequence, s.ShopName";
 
             DataTable dt = new DataTable();
 
