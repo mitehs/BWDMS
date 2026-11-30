@@ -67,10 +67,23 @@
         {
             margin  : 0 0 30px 40px;
             display : grid;
-            grid-template-columns: 130px 1fr;
+            grid-template-columns: 130px minmax(0, 1fr);
             row-gap : 14px;
             font-size  : 15px;
             color      : #111827;
+        }
+
+
+        /* Narrow screens: drop the indent and let the label column
+           shrink so long values wrap instead of widening the page. */
+
+        @media (max-width: 575.98px)
+        {
+            .od-info
+            {
+                margin             : 0 0 24px 0;
+                grid-template-columns: minmax(0, 96px) minmax(0, 1fr);
+            }
         }
 
         .od-info .od-label
@@ -90,13 +103,16 @@
         {
             border       : 1px solid #d1d5db;
             border-radius: 4px;
-            overflow     : hidden;
+            overflow-x  : auto;
+            overflow-y  : hidden;
+            overscroll-behavior-x: contain;
             margin       : 0 20px 20px 20px;
         }
 
         .od-table
         {
             width       : 100%;
+            min-width   : 560px;
             border-collapse: collapse;
         }
 
