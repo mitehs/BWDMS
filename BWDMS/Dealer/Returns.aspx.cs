@@ -56,6 +56,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ReturnDocStatus");
+
+
                 LoadReturns();
 
                 if (Request.QueryString["saved"] == "1")
