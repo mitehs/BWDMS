@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Reconciliation">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Reconciliation">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -205,13 +202,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Pending" Value="0" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Approved" Value="1">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlApproved"
