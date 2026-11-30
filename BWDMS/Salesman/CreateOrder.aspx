@@ -1487,7 +1487,8 @@
                 return;
             }
             var note = builder.querySelector('.co-noprods');
-            if (ddl.options.length <= 1) {
+            var count = ddl.querySelectorAll("input[type=radio]").length;
+            if (count <= 1) {
                 if (!note) {
                     note = document.createElement('div');
                     note.className = 'alert alert-info co-noprods mt-2 mb-0';
