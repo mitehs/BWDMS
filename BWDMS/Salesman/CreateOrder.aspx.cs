@@ -984,6 +984,11 @@ packetsPerUnit = Convert.ToInt32(
 
             if (shopId <= 0)
             {
+                int.TryParse(PresetShopId, out shopId);
+            }
+
+            if (shopId <= 0)
+            {
                 ShowMessage(
                     "Select a shop.",
                     false);
