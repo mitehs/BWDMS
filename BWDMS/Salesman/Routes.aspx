@@ -512,13 +512,13 @@
 
                     <ItemTemplate>
 
-                        <button type="button"
-                                class="rt-eye"
-                                title="View stop">
+                        <a class="rt-eye"
+                           title="View stop"
+                           href='<%# ResolveUrl("~/Salesman/ShopDetails.aspx?id=" + Eval("ShopId")) %>'>
 
                             <i class="bi bi-eye"></i>
 
-                        </button>
+                        </a>
 
                     </ItemTemplate>
 
