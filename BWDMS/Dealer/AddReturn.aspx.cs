@@ -352,6 +352,8 @@ namespace BWDMS.Dealer
 
             if (ddlCondition != null)
             {
+                LookupHelper.Bind(ddlCondition, "ReturnCondition");
+
                 string condition = Convert.ToString(
                     DataBinder.Eval(
                         e.Item.DataItem,
