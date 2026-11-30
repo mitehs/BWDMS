@@ -672,7 +672,8 @@
                     <asp:DropDownList
                         ID="ddlShop"
                         runat="server"
-                        CssClass="form-select form-select-sm">
+                        CssClass="co-inline-options"
+                        RepeatDirection="Horizontal">
                     </asp:DropDownList>
 
                     <asp:RequiredFieldValidator
