@@ -270,12 +270,7 @@
                                     runat="server"
                                     CssClass="form-select"
                                     Width="100px">
-                                    <asp:ListItem Text="Cash" Value="Cash" />
-                                    <asp:ListItem Text="UPI" Value="UPI" />
-                                    <asp:ListItem Text="Card" Value="Card" />
-                                    <asp:ListItem Text="Cheque" Value="Cheque" />
-                                    <asp:ListItem Text="Bank Transfer" Value="Bank Transfer" />
-                                </asp:DropDownList>
+                                    </asp:DropDownList>
                                 <asp:TextBox
                                     ID="txtReference"
                                     runat="server"
