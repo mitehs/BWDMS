@@ -96,6 +96,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatus");
+
+
                 LoadOrders();
             }
         }
