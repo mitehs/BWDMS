@@ -1033,11 +1033,11 @@
                 </div>
 
 
-                <div class="col-md-2">
+                <div class="col-12">
 
                     <label class="form-label fw-semibold">
 
-                        Qty
+                        No. of Box
 
                         <span class="text-danger">*</span>
 
