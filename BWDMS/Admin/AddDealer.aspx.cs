@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using BWDMS.Data;
@@ -75,6 +75,11 @@ namespace BWDMS.Admin
 
             if (!IsPostBack && EditId > 0)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 ApplyEditMode();
 
                 if (!LoadDealer())
