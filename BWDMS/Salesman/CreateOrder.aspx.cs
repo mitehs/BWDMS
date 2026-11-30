@@ -1097,13 +1097,40 @@ packetsPerUnit = Convert.ToInt32(
                                     "That shop is not on your routes.");
                             }
 
+                            if (scheduleId > 0 &&
+                                IsRouteDayClosed(
+                                    con, tx, scheduleId, orderDate))
+                            {
+                                throw new InvalidOperationException(
+                                    "This route's day for " +
+                                    orderDate.ToString("yyyy-MM-dd") +
+                                    " is already closed. No new bills " +
+                                    "can be made.");
+                            }
+
                             string orderNumber =
                                 NextOrderNumber(
                                     con,
                                     tx,
                                     dealerId);
 
-                            int orderId;
+                            string routeType = LookupText(
+                @"SELECT ISNULL(r.RouteType, N'')
+                  FROM RouteSchedules rs
+                  INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                  WHERE rs.RouteScheduleId = @Id",
+                scheduleId);
+
+            bool readyStock =
+                routeType.IndexOf("Ready",
+                    StringComparison.OrdinalIgnoreCase) >= 0;
+
+            string orderStatus =
+                readyStock ? "Delivered" : "Pending";
+            string orderType =
+                readyStock ? "Ready Stock" : "Order Taking";
+
+            int orderId;
 
                             string insert = @"
                                 INSERT INTO Orders
