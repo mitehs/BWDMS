@@ -56,6 +56,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "DocStatus");
+
+
                 LoadReceipts();
 
                 if (Request.QueryString["posted"] == "1")
