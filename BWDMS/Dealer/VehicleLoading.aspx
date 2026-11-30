@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Vehicle Loading">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Vehicle Loading">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -28,17 +25,21 @@
         .vl-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
         .vl-head a { color: #111827; text-decoration: none; font-size: 1.6rem; line-height: 1; }
         .vl-head h3 { margin: 0; font-size: 1.55rem; font-weight: 700; color: #111827; }
-        .vl-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
-        .vl-card { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 26px 24px; box-shadow: 0 1px 3px rgba(16,24,40,.05); }
+        /* minmax(0, 1fr) keeps the right track from expanding to the
+           <select> intrinsic width; below 992px the two columns
+           collapse to one so the page never scrolls sideways. */
+        .vl-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start; }
+        .vl-card { min-width: 0; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 26px 24px; box-shadow: 0 1px 3px rgba(16,24,40,.05); }
+        @media (max-width: 991.98px) { .vl-grid { grid-template-columns: minmax(0, 1fr); } }
         .vl-card h5 { margin: 0 0 22px; font-size: 1.1rem; font-weight: 600; color: #1f2937; }
         .vl-field { margin-bottom: 20px; }
         .vl-field:last-child { margin-bottom: 0; }
         .vl-field label { display: block; font-size: .95rem; color: #374151; margin-bottom: 8px; }
         .vl-field .form-select { width: 100%; border: 1px solid #cfd4dc; border-radius: 7px; padding: .45rem 2.1rem .45rem .75rem; font-size: .95rem; color: #374151; background-color: #fff; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m2 5 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .65rem center; background-size: 14px 14px; appearance: auto; }
-        .vl-linebar { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
-        .vl-linebar > div { flex: 1; }
+        .vl-linebar { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; }
+        .vl-linebar > div { flex: 1 1 140px; min-width: 0; }
         .vl-linebar label { display: block; font-size: .85rem; color: #374151; margin-bottom: 6px; }
-        .vl-linebar .form-select, .vl-linebar .form-control { width: 100%; border: 1px solid #cfd4dc; border-radius: 7px; padding: .42rem .6rem; font-size: .9rem; }
+        .vl-linebar .form-select, .vl-linebar .form-control { width: 100%; min-width: 0; border: 1px solid #cfd4dc; border-radius: 7px; padding: .42rem .6rem; font-size: .9rem; }
         .vl-linebar .btn { flex: 0 0 110px; border-radius: 7px; }
         .vl-table { width: 100%; border-collapse: collapse; }
         .vl-table thead th { background: #d9d9d9; color: #1f2937; font-size: 1.05rem; font-weight: 600; padding: 14px 18px; }
@@ -48,12 +49,16 @@
         .vl-total { display: flex; justify-content: flex-end; align-items: center; gap: 46px; padding: 10px 18px 0; }
         .vl-total span { font-size: 1.05rem; color: #1f2937; }
         .vl-total strong { font-size: 1.05rem; color: #111827; border-top: 1px solid #9aa1ad; padding-top: 6px; min-width: 86px; text-align: right; display: inline-block; }
-        .vl-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 22px; }
+        .vl-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
         .vl-actions .btn { min-width: 150px; border-radius: 8px; padding: .55rem 1.4rem; font-size: .98rem; }
         .btn-vl-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
         .btn-vl-primary:hover { background: #4338ca; border-color: #4338ca; color: #fff; }
         .vl-empty { text-align: center; color: #8b94a8; padding: 26px 0; }
-    </style>
+            .vl-matrix-wrap { overflow-x:auto; margin-bottom:1rem; }
+        .vl-matrix { width:100%; border-collapse:collapse; }
+        .vl-matrix th,.vl-matrix td { border:1px solid #ccc; padding:.4rem; }
+        .vl-matrix th { background:#f1f3f5; }
+        .vl-matrix input { width:80px; }</style>
 
     <div class="vl-shell">
 
@@ -224,11 +229,27 @@
             <!-- Right: load products -->
             <div class="vl-card">
 
-                <h5>Load Products</h5>
+                <h5>Load Products</h5>                <div class="vl-matrix-wrap">
+                    <table class="vl-matrix">
+                        <thead><tr><th>Product Variant</th><th>pkt</th><th>patti</th><th>box</th></tr></thead>
+                        <tbody>
+                            <asp:Repeater ID="rptLoadMatrix" runat="server" OnItemCommand="rptLoadMatrix_ItemCommand">
+                                <ItemTemplate>
+                                    <asp:HiddenField ID="hdnVariantId" runat="server" Value='<%# Eval("ProductVariantId") %>' />
+                                    
+                                    <tr>
+                                        <td><%# Eval("VariantLabel") %></td>
+                                        <td><asp:TextBox ID="txtPkt" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                        <td><asp:TextBox ID="txtPatti" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                        <td><asp:TextBox ID="txtBox" runat="server" CssClass="form-control form-control-sm" Text="0" /></td>
+                                    </tr>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </tbody>
+                    </table>
+                </div>
 
-
-                <!-- Line builder -->
-                <div class="vl-linebar">
+                <div class="vl-linebar" style="display:none">
 
                     <div>
 
@@ -309,7 +330,9 @@
                 </div>
 
 
-                <!-- Lines grid -->
+                                    <asp:Button ID="btnAddAllRows" runat="server" Text="Add All" CssClass="btn btn-danger" OnClick="btnAddAllRows_Click" />
+
+<!-- Lines grid -->
                 <div class="table-responsive">
 
                     <asp:GridView
