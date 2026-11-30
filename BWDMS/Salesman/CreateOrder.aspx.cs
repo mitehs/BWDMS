@@ -1216,6 +1216,11 @@ packetsPerUnit = Convert.ToInt32(
                                         : DBNull.Value;
 
                                 cmd.Parameters.Add(
+                                    "@OrderStatus",
+                                    SqlDbType.NVarChar,
+                                    60).Value = orderStatus;
+
+                                cmd.Parameters.Add(
                                     "@SalesmanId",
                                     SqlDbType.Int).Value =
                                     SalesmanId;
