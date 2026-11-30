@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="New Order">
+    <asp:Label ID="lblPageTitle" runat="server" Text="New Order">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -149,13 +146,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Standard" Value="Standard" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Order Taking" Value="Order Taking">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlOrderType"
@@ -186,19 +177,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Pending" Value="Pending" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Confirmed" Value="Confirmed">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Dispatched" Value="Dispatched">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Cancelled" Value="Cancelled">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
                 <asp:RequiredFieldValidator
                     ID="rfvddlStatus"
@@ -234,16 +213,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Counter" Value="Counter" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Beat" Value="Beat">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Telephone" Value="Telephone">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
 
                 <asp:RequiredFieldValidator
