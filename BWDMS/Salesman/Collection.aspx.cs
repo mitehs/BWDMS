@@ -166,10 +166,7 @@ namespace BWDMS.Salesman
             switch (filter)
             {
                 case "outstanding":
-                    query += " AND (s.OpeningBalance + ISNULL(Sales.TotalSales, 0) - ISNULL(Coll.TotalCollections, 0)) > 0";
-                    break;
-                case "overlimit":
-                    query += " AND (s.OpeningBalance + ISNULL(Sales.TotalSales, 0) - ISNULL(Coll.TotalCollections, 0)) > ISNULL(s.CreditLimit, 999999999)";
+                    query += " AND (ISNULL(Sales.TotalSales, 0) - ISNULL(Coll.TotalCollections, 0)) > 0";
                     break;
                 case "collectedtoday":
                     query += " AND ISNULL(TodayColl.TodayAmount, 0) > 0";
