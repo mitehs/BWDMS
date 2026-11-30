@@ -64,6 +64,14 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
+                LookupHelper.Bind(ddlRole, "RoleSalesman");
+
+
                 if (TargetUserId > 0)
                 {
                     SetEditMode();
