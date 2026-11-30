@@ -49,9 +49,22 @@
         .sd-layout
         {
             display        : grid;
-            grid-template-columns: 300px 1fr;
+            grid-template-columns: 300px minmax(0, 1fr);
             gap            : 26px;
             align-items    : start;
+        }
+
+
+        /* Below the sidebar breakpoint the profile and detail columns
+           stack so the fixed 300px track can never force sideways
+           page scrolling. */
+
+        @media (max-width: 991.98px)
+        {
+            .sd-layout
+            {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
 
@@ -147,8 +160,17 @@
         .sd-tiles
         {
             display   : grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap       : 16px;
+        }
+
+
+        @media (max-width: 420px)
+        {
+            .sd-tiles
+            {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
         .sd-tile
@@ -344,28 +366,6 @@
                     <span>
                         <asp:Label
                             ID="lblAddress"
-                            runat="server"
-                            Text="-">
-                        </asp:Label>
-                    </span>
-                </div>
-
-                <div>
-                    <span>Credit Limit</span>
-                    <span>
-                        <asp:Label
-                            ID="lblCreditLimit"
-                            runat="server"
-                            Text="-">
-                        </asp:Label>
-                    </span>
-                </div>
-
-                <div>
-                    <span>Opening Balance</span>
-                    <span>
-                        <asp:Label
-                            ID="lblOpeningBalance"
                             runat="server"
                             Text="-">
                         </asp:Label>
