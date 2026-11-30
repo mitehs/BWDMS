@@ -86,6 +86,16 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
+                LookupHelper.Bind(ddlRole, "Role");
+
+                ddlRole.SelectedValue = "Salesman";
+
+
                 LoadDealers(null);
 
                 if (TargetUserId > 0)
