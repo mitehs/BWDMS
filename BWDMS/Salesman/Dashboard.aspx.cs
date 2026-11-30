@@ -429,16 +429,30 @@ namespace BWDMS.Salesman
                                 Convert.ToString(reader["RouteName"]);
                             string vehicle =
                                 Convert.ToString(reader["VehicleNumber"]);
+                            string routeType =
+                                Convert.ToString(reader["RouteType"]);
+                            string day =
+                                Convert.ToString(reader["DayOfWeek"]);
 
                             lblTodayRoute.Text =
                                 string.IsNullOrWhiteSpace(routeName)
                                     ? "No route assigned"
                                     : routeName;
 
-                            lblRouteSubtext.Text =
-                                string.IsNullOrWhiteSpace(vehicle)
-                                    ? "Assigned beat"
-                                    : "Vehicle: " + vehicle;
+                            if (routeType.Equals("Order Taking",
+                                    StringComparison.OrdinalIgnoreCase))
+                            {
+                                lblRouteSubtext.Text =
+                                    "Order Taking - " + day;
+                            }
+                            else if (string.IsNullOrWhiteSpace(vehicle))
+                            {
+                                lblRouteSubtext.Text = "Assigned beat";
+                            }
+                            else
+                            {
+                                lblRouteSubtext.Text = "Vehicle: " + vehicle;
+                            }
 
                             return;
                         }
