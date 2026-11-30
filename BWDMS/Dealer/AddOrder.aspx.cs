@@ -125,6 +125,17 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatusCreate");
+
+
+                LookupHelper.Bind(ddlOrderType, "OrderType");
+
+
+                LookupHelper.Bind(ddlSource, "OrderSource");
+
+
                 LoadShops();
                 LoadSchedules();
                 LoadSalesmen();
@@ -736,7 +747,7 @@ namespace BWDMS.Dealer
                     newQty * packetsPerUnit;
                 existing["UnitPrice"] = price;
                 existing["LineTotal"] =
-                    newQty * price;
+                    newQty * packetsPerUnit * price;
             }
             else
             {
@@ -754,7 +765,7 @@ namespace BWDMS.Dealer
                 row["QuantityPackets"] =
                     qty * packetsPerUnit;
                 row["UnitPrice"] = price;
-                row["LineTotal"] = qty * price;
+                row["LineTotal"] = qty * packetsPerUnit * price;
 
                 dt.Rows.Add(row);
             }
@@ -1081,7 +1092,7 @@ namespace BWDMS.Dealer
                 row["UnitPrice"] =
                     Convert.ToDecimal(r["UnitPrice"]);
                 row["LineTotal"] =
-                    Convert.ToInt32(r["Quantity"]) *
+                    Convert.ToInt32(r["QuantityPackets"]) *
                     Convert.ToDecimal(r["UnitPrice"]);
                 row["ProductName"] =
                     r["ProductName"].ToString();
