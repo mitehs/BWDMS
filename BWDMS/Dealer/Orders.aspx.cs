@@ -56,6 +56,14 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatus");
+
+
+                LookupHelper.Bind(ddlSource, "OrderSourceFilter");
+
+
                 LoadOrders();
 
                 if (Request.QueryString["saved"] == "1")
