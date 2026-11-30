@@ -1427,31 +1427,6 @@
 
                 </a>
 
-                <!--
-                  Offline capture. The button below is plain HTML on purpose:
-                  it never posts back, it writes the draft straight into the
-                  local queue so it works with no network at all.
-                
-                <button
-                    type="button"
-                    id="btnSaveOffline"
-                    class="co-btn-outline">
-
-                    <i class="bi bi-cloud-slash"></i>
-
-                    Save Offline
-
-                </button>
-
-                <a href="OfflineQueue.aspx"
-                   class="btn btn-link btn-sm">
-
-                    Offline Queue
-
-                    <span id="offlineBadge" class="badge bg-danger d-none"></span>
-
-                </a>
-                    -->
 
             </div>
 
