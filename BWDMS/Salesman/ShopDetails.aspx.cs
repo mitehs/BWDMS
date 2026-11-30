@@ -204,18 +204,6 @@ namespace BWDMS.Salesman
                         lblVillage.Text =
                             reader["VillageName"].ToString();
 
-                        lblOpeningBalance.Text =
-                            "₹" + Convert.ToDecimal(
-                                reader["OpeningBalance"])
-                                .ToString("N0");
-
-                        lblCreditLimit.Text =
-                            reader["CreditLimit"] == DBNull.Value
-                                ? "-"
-                                : "₹" + Convert.ToDecimal(
-                                      reader["CreditLimit"])
-                                      .ToString("N0");
-
                         return true;
                     }
                 }
