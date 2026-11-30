@@ -1605,6 +1605,14 @@ packetsPerUnit = Convert.ToInt32(
                     "@RouteScheduleId",
                     SqlDbType.Int).Value = scheduleId;
 
+                cmd.Parameters.Add(
+                    "@DealerId",
+                    SqlDbType.Int).Value = dealerId;
+
+                cmd.Parameters.Add(
+                    "@StockDate",
+                    SqlDbType.Date).Value = orderDate;
+
                 object result = cmd.ExecuteScalar();
 
                 if (result != null && result != DBNull.Value)
