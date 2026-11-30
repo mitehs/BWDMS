@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -70,6 +70,11 @@ namespace BWDMS.Dealer
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 LoadRoutes();
                 LoadVillages();
 
@@ -173,6 +178,7 @@ namespace BWDMS.Dealer
                     District
                 FROM Villages
                 WHERE IsActive = 1
+                  AND DealerId = @DealerId
                 ORDER BY VillageName";
 
 
@@ -182,6 +188,8 @@ namespace BWDMS.Dealer
                 using (SqlCommand cmd =
                     new SqlCommand(query, con))
                 {
+                    cmd.Parameters.AddWithValue("@DealerId",
+                        Convert.ToInt32(Session["UserId"]));
                     con.Open();
 
 
