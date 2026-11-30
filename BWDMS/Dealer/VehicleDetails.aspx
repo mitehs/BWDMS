@@ -37,7 +37,7 @@
         .vd-info p b { font-weight: 700; color: #111; }
         .vd-summary-card { background: #fff; border: 1px solid #d9d9d9; border-radius: 10px; padding: 22px; }
         .vd-summary-card h5 { font-size: 1.15rem; font-weight: 700; color: #111; text-align: center; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid #d9d9d9; }
-        .vd-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .vd-stat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
         .vd-stat-tile { background: #e8e8e8; border-radius: 8px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
         .vd-stat-tile i { font-size: 1.5rem; color: #2f4ff0; }
         .vd-stat-label { display: block; font-size: .9rem; font-weight: 700; color: #111; }
