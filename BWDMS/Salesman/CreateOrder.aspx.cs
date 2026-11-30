@@ -711,7 +711,7 @@ packetsPerUnit = Convert.ToInt32(
                 existing["QuantityPackets"] =
                     newQty * packetsPerUnit;
                 existing["UnitPrice"] = price;
-                existing["LineTotal"] = newQty * price;
+                existing["LineTotal"] = Convert.ToInt32(existing["QuantityPackets"]) * price;
             }
             else
             {
