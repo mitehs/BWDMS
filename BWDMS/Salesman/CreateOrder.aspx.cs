@@ -1162,7 +1162,7 @@ packetsPerUnit = Convert.ToInt32(
                                     @DeliveryDate,
                                     @RouteScheduleId,
                                     @SalesmanId,
-                                    'Pending',
+                                    @OrderStatus,
                                     'Beat',
                                     @SubTotal,
                                     @Discount,
